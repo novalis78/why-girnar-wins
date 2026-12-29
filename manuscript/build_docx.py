@@ -23,6 +23,7 @@ from docx.shared import Inches, Pt, RGBColor
 HERE = Path(__file__).resolve().parent
 TEX = HERE / 'why-girnar-wins-jocbs.tex'
 OUT_DOCX = HERE / 'why-girnar-wins-jocbs.docx'
+OUT_BLIND_DOCX = HERE / 'why-girnar-wins-jocbs-blind.docx'
 
 # Exact structured definitions of Tables 1–5 (matching why-girnar-wins-jocbs.tex verbatim)
 TABLES = {
@@ -265,7 +266,7 @@ def inline_math_to_latex_text(m: re.Match) -> str:
     return inner.replace('-', '−')
 
 
-def preprocess_tex_for_pandoc(src: str) -> str:
+def preprocess_tex_for_pandoc(src: str, blind: bool = False) -> str:
     s = re.sub(r'figures/(fig\d+_[a-z_]+)\.pdf', r'figures/\1.png', src)
     # Resolve all table and figure cross-references cleanly
     ref_map = {
@@ -300,25 +301,42 @@ def preprocess_tex_for_pandoc(src: str) -> str:
         s = s[:ref_m.start()] + '\n\n' + ref_paras + '\n\n' + s[ref_m.end():]
 
     s = s.replace(r'\clearpage', '').replace(r'\thispagestyle{plain}', '').replace(r'\FloatBarrier', '')
+    s = re.sub(r'\\noindent\\rule\{[^}]*\}\{[^}]*\}', '', s)
     s = re.sub(r'\\vspace\*?\{[^}]*\}', '', s)
 
     # Convert front-matter title block cleanly into \title / \author / \maketitle
     title_block = re.search(r'% ==================== JOCBS FRONT PAGE ====================[\s\S]*?\\begin\{quote\}', s)
     if title_block:
+        if blind:
+            author_line = r'\author{[Author and affiliation omitted for blind peer review]}'
+        else:
+            author_line = r'\author{Lennart Lopin \\ Buddhist Research Institute (https://buddhism.institute) · ORCID: 0009-0001-2751-2060}'
         replacement = (
             r'\title{Why Girnār Wins: Negative Controls and the Limits of Locating Pāli Through Aśokan Epigraphy}' + '\n'
-            r'\author{Lennart Lopin \\ Independent Scholar, Sarasota, FL, USA · ORCID: 0009-0001-2751-2060}' + '\n'
-            r'\date{Manuscript prepared for the \emph{Journal of the Oxford Centre for Buddhist Studies}}' + '\n'
-            r'\maketitle' + '\n\n'
-            r'\begin{quote}'
+            + author_line + '\n'
+            + r'\date{Manuscript prepared for the \emph{Journal of the Oxford Centre for Buddhist Studies}}' + '\n'
+            + r'\maketitle' + '\n\n'
+            + r'\begin{quote}'
         )
         s = s[:title_block.start()] + replacement + s[title_block.end():]
+
+    if blind:
+        s = re.sub(
+            r'\\section\*\{Funding and Acknowledgements\}[\s\S]*?(?=\\section\*\{Data Availability)',
+            r'\\section*{Funding and Acknowledgements}\n\n[Funding and institutional acknowledgements omitted for blind peer review.]\n\n',
+            s,
+        )
+        s = s.replace(
+            r'publicly archived at \url{https://github.com/novalis78/why-girnar-wins} (and bundled in \texttt{jocbs-replication.zip})',
+            r'bundled in the anonymised replication archive (\texttt{jocbs-replication.zip}; public repository URL withheld for blind peer review)',
+        )
     return s
 
 
-def style_docx(path: Path):
+def style_docx(path: Path, blind: bool = False):
     doc = Document(str(path))
-    doc.core_properties.author = 'Lennart Lopin'
+    doc.core_properties.author = '' if blind else 'Lennart Lopin'
+    doc.core_properties.last_modified_by = '' if blind else 'Lennart Lopin'
     doc.core_properties.title = 'Why Girnār Wins: Negative Controls and the Limits of Locating Pāli Through Aśokan Epigraphy'
     for sec in doc.sections:
         sec.page_width = Inches(8.27)
@@ -451,9 +469,8 @@ def style_docx(path: Path):
     doc.save(str(path))
 
 
-def main():
-    raw = TEX.read_text(encoding='utf-8')
-    cleaned = preprocess_tex_for_pandoc(raw)
+def build_one(raw: str, out_path: Path, blind: bool = False):
+    cleaned = preprocess_tex_for_pandoc(raw, blind=blind)
     with tempfile.TemporaryDirectory() as td:
         tmp_tex = Path(td) / 'jocbs_pandoc.tex'
         tmp_tex.write_text(cleaned, encoding='utf-8')
@@ -462,10 +479,17 @@ def main():
             '--from=latex',
             '--to=docx',
             f'--resource-path={HERE}',
-            '-o', str(OUT_DOCX),
+            '-o', str(out_path),
         ], check=True)
-    style_docx(OUT_DOCX)
-    print(f'Built JOCBS Word submission file: {OUT_DOCX} ({OUT_DOCX.stat().st_size:,} bytes)')
+    style_docx(out_path, blind=blind)
+    label = 'blind-review' if blind else 'named'
+    print(f'Built JOCBS {label} Word file: {out_path} ({out_path.stat().st_size:,} bytes)')
+
+
+def main():
+    raw = TEX.read_text(encoding='utf-8')
+    build_one(raw, OUT_DOCX, blind=False)
+    build_one(raw, OUT_BLIND_DOCX, blind=True)
 
 
 if __name__ == '__main__':

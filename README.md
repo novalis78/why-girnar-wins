@@ -1,7 +1,8 @@
 # Why Girnār Wins: Negative Controls and the Limits of Locating Pāli Through Aśokan Epigraphy
 
-**Author:** Lennart Lopin (Independent Scholar, Sarasota, FL, USA)  
+**Author:** Lennart Lopin ([Buddhist Research Institute](https://buddhism.institute))  
 **ORCID:** [0009-0001-2751-2060](https://orcid.org/0009-0001-2751-2060)  
+**Funding:** Euler’s Identity, LLC in support of the Buddhist Research Institute  
 **Target venue:** *Journal of the Oxford Centre for Buddhist Studies* (JOCBS)  
 **Repository:** [https://github.com/novalis78/why-girnar-wins](https://github.com/novalis78/why-girnar-wins)
 
