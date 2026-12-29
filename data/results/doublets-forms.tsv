@@ -1,0 +1,289 @@
+edition	tier	group	item	n	windows	segments	triangle	parents	beings	first
+vri	base	dṛś	yādis-	315	80	284	0	0	0	abh03m3:1243
+vri	base	dṛś	yāris-	0	0	0	0	0	0	
+vri	base	dṛś	tādis-	488	326	392	0	0	0	abh03m3:1243
+vri	base	dṛś	tāris-	0	0	0	0	0	0	
+vri	base	dṛś	etādis-	76	66	76	0	0	0	abh03m3:1022
+vri	base	dṛś	etāris-	0	0	0	0	0	0	
+vri	base	dṛś	edis-	122	97	93	0	0	0	s0202m:1201
+vri	base	dṛś	eris-	0	0	0	0	0	0	
+vri	base	dṛś	īdis-	21	18	18	0	0	0	s0103m:787
+vri	base	dṛś	īris-	0	0	0	0	0	0	
+vri	base	dṛś	kīdis-	80	68	63	0	0	0	abh03m3:3340
+vri	base	dṛś	kīris-	2	2	2	0	0	0	s0509m:1332
+vri	base	exact	atthāya	377	272	263	135	4	0	abh03m3:409
+vri	base	exact	aṭṭhāya	0	0	0	0	0	0	
+vri	base	exact	atthāye	0	0	0	0	0	0	
+vri	base	exact	aṭṭhāye	0	0	0	0	0	0	
+vri	base	exact	atthāyā	1	1	1	0	0	0	s0503m:423
+vri	base	exact	hitāya	409	259	241	0	0	0	abh03m2:321
+vri	base	exact	hitāye	0	0	0	0	0	0	
+vri	base	exact	hitaya	0	0	0	0	0	0	
+vri	base	exact	hitasukhāya	0	0	0	0	0	0	
+vri	base	exact	sukhāya	923	643	437	0	0	2	abh01m:9
+vri	base	exact	sukhāye	0	0	0	0	0	0	
+vri	base	exact	sukhāyā	66	45	56	0	0	0	s0101m:461
+vri	base	exact	sughāya	0	0	0	0	0	0	
+vri	base	exact	paribhogāya	1	1	1	0	0	0	s0510m1:9147
+vri	base	exact	paṭibhogāya	0	0	0	0	0	0	
+vri	base	exact	adhiṭṭhānāya	8	1	8	0	0	0	s0517m:1321
+vri	base	exact	paṭividhānāya	0	0	0	0	0	0	
+vri	base	exact	mokhāya	0	0	0	0	0	0	
+vri	base	exact	mokkhāya	0	0	0	0	0	0	
+vri	base	exact	apālibodhāya	0	0	0	0	0	0	
+vri	base	exact	apalibodhāya	0	0	0	0	0	0	
+vri	base	exact	santīraṇāya	1	1	1	0	0	0	s0519m:1604
+vri	base	exact	sūpatthāya	0	0	0	0	0	0	
+vri	base	exact	sūpaṭṭhāya	0	0	0	0	0	0	
+vri	notes	dṛś	yādis-	2	2	2	0	0	0	s0402m2:319#6
+vri	notes	dṛś	yāris-	0	0	0	0	0	0	
+vri	notes	dṛś	tādis-	12	12	10	0	0	0	s0202m:1165#5
+vri	notes	dṛś	tāris-	0	0	0	0	0	0	
+vri	notes	dṛś	etādis-	0	0	0	0	0	0	
+vri	notes	dṛś	etāris-	0	0	0	0	0	0	
+vri	notes	dṛś	edis-	1	1	1	0	0	0	s0513m:7197#2
+vri	notes	dṛś	eris-	0	0	0	0	0	0	
+vri	notes	dṛś	īdis-	7	5	7	0	0	0	s0302m:732#2
+vri	notes	dṛś	īris-	0	0	0	0	0	0	
+vri	notes	dṛś	kīdis-	1	1	1	0	0	0	s0515m:2678#4
+vri	notes	dṛś	kīris-	0	0	0	0	0	0	
+vri	notes	exact	atthāya	0	0	0	0	0	0	
+vri	notes	exact	aṭṭhāya	0	0	0	0	0	0	
+vri	notes	exact	atthāye	0	0	0	0	0	0	
+vri	notes	exact	aṭṭhāye	0	0	0	0	0	0	
+vri	notes	exact	atthāyā	0	0	0	0	0	0	
+vri	notes	exact	hitāya	4	4	3	0	0	0	s0404m1:427#1
+vri	notes	exact	hitāye	0	0	0	0	0	0	
+vri	notes	exact	hitaya	0	0	0	0	0	0	
+vri	notes	exact	hitasukhāya	0	0	0	0	0	0	
+vri	notes	exact	sukhāya	0	0	0	0	0	0	
+vri	notes	exact	sukhāye	0	0	0	0	0	0	
+vri	notes	exact	sukhāyā	0	0	0	0	0	0	
+vri	notes	exact	sughāya	0	0	0	0	0	0	
+vri	notes	exact	paribhogāya	0	0	0	0	0	0	
+vri	notes	exact	paṭibhogāya	0	0	0	0	0	0	
+vri	notes	exact	adhiṭṭhānāya	0	0	0	0	0	0	
+vri	notes	exact	paṭividhānāya	0	0	0	0	0	0	
+vri	notes	exact	mokhāya	0	0	0	0	0	0	
+vri	notes	exact	mokkhāya	0	0	0	0	0	0	
+vri	notes	exact	apālibodhāya	0	0	0	0	0	0	
+vri	notes	exact	apalibodhāya	0	0	0	0	0	0	
+vri	notes	exact	santīraṇāya	0	0	0	0	0	0	
+vri	notes	exact	sūpatthāya	0	0	0	0	0	0	
+vri	notes	exact	sūpaṭṭhāya	0	0	0	0	0	0	
+bjt	base	dṛś	yādis-	312	93	286	0	0	0	an-2:38p19
+bjt	base	dṛś	yāris-	0	0	0	0	0	0	
+bjt	base	dṛś	tādis-	582	369	509	0	0	0	an-10-2:41p2
+bjt	base	dṛś	tāris-	0	0	0	0	0	0	
+bjt	base	dṛś	etādis-	75	67	75	0	0	0	an-4-2:8p8
+bjt	base	dṛś	etāris-	0	0	0	0	0	0	
+bjt	base	dṛś	edis-	110	93	78	0	0	0	kn-ap-1-33:75p12
+bjt	base	dṛś	eris-	0	0	0	0	0	0	
+bjt	base	dṛś	īdis-	23	20	19	0	0	0	dn-3-5:56p1
+bjt	base	dṛś	īris-	0	0	0	0	0	0	
+bjt	base	dṛś	kīdis-	78	69	61	0	0	0	ap-kvu-19:48p10
+bjt	base	dṛś	kīris-	2	2	2	0	0	0	kn-thig:41p9
+bjt	base	exact	atthāya	382	280	278	127	4	0	an-1:5p10
+bjt	base	exact	aṭṭhāya	0	0	0	0	0	0	
+bjt	base	exact	atthāye	0	0	0	0	0	0	
+bjt	base	exact	aṭṭhāye	0	0	0	0	0	0	
+bjt	base	exact	atthāyā	1	1	1	0	0	0	kn-ud:42p10
+bjt	base	exact	hitāya	398	246	275	0	0	0	an-1:20p7
+bjt	base	exact	hitāye	0	0	0	0	0	0	
+bjt	base	exact	hitaya	0	0	0	0	0	0	
+bjt	base	exact	hitasukhāya	0	0	0	0	0	0	
+bjt	base	exact	sukhāya	1113	728	455	0	0	2	an-1:20p7
+bjt	base	exact	sukhāye	0	0	0	0	0	0	
+bjt	base	exact	sukhāyā	40	27	32	0	0	0	an-3-2:1p5
+bjt	base	exact	sughāya	0	0	0	0	0	0	
+bjt	base	exact	paribhogāya	1	1	1	0	0	0	kn-ap-1-19:60p9
+bjt	base	exact	paṭibhogāya	0	0	0	0	0	0	
+bjt	base	exact	adhiṭṭhānāya	7	1	7	0	0	0	kn-ps-1-6:7p6
+bjt	base	exact	paṭividhānāya	0	0	0	0	0	0	
+bjt	base	exact	mokhāya	0	0	0	0	0	0	
+bjt	base	exact	mokkhāya	0	0	0	0	0	0	
+bjt	base	exact	apālibodhāya	0	0	0	0	0	0	
+bjt	base	exact	apalibodhāya	0	0	0	0	0	0	
+bjt	base	exact	santīraṇāya	1	1	1	0	0	0	kn-nett-3-3:65p1
+bjt	base	exact	sūpatthāya	0	0	0	0	0	0	
+bjt	base	exact	sūpaṭṭhāya	0	0	0	0	0	0	
+bjt	notes	dṛś	yādis-	2	2	2	0	0	0	an-2:39n2
+bjt	notes	dṛś	yāris-	0	0	0	0	0	0	
+bjt	notes	dṛś	tādis-	12	12	12	0	0	0	an-2:39n1
+bjt	notes	dṛś	tāris-	0	0	0	0	0	0	
+bjt	notes	dṛś	etādis-	1	1	1	0	0	0	kn-jat-22-6:95n7
+bjt	notes	dṛś	etāris-	0	0	0	0	0	0	
+bjt	notes	dṛś	edis-	6	6	6	0	0	0	kn-ap:29n7
+bjt	notes	dṛś	eris-	0	0	0	0	0	0	
+bjt	notes	dṛś	īdis-	8	7	8	0	0	0	kn-ap-1-41:58n1
+bjt	notes	dṛś	īris-	0	0	0	0	0	0	
+bjt	notes	dṛś	kīdis-	4	4	4	0	0	0	kn-bv:9n1
+bjt	notes	dṛś	kīris-	0	0	0	0	0	0	
+bjt	notes	exact	atthāya	2	2	2	0	0	0	kn-nc-18:11n2
+bjt	notes	exact	aṭṭhāya	0	0	0	0	0	0	
+bjt	notes	exact	atthāye	0	0	0	0	0	0	
+bjt	notes	exact	aṭṭhāye	0	0	0	0	0	0	
+bjt	notes	exact	atthāyā	0	0	0	0	0	0	
+bjt	notes	exact	hitāya	1	1	1	0	0	0	kn-ap-1-53:10n14
+bjt	notes	exact	hitāye	0	0	0	0	0	0	
+bjt	notes	exact	hitaya	0	0	0	0	0	0	
+bjt	notes	exact	hitasukhāya	0	0	0	0	0	0	
+bjt	notes	exact	sukhāya	0	0	0	0	0	0	
+bjt	notes	exact	sukhāye	0	0	0	0	0	0	
+bjt	notes	exact	sukhāyā	0	0	0	0	0	0	
+bjt	notes	exact	sughāya	0	0	0	0	0	0	
+bjt	notes	exact	paribhogāya	0	0	0	0	0	0	
+bjt	notes	exact	paṭibhogāya	0	0	0	0	0	0	
+bjt	notes	exact	adhiṭṭhānāya	0	0	0	0	0	0	
+bjt	notes	exact	paṭividhānāya	0	0	0	0	0	0	
+bjt	notes	exact	mokhāya	0	0	0	0	0	0	
+bjt	notes	exact	mokkhāya	0	0	0	0	0	0	
+bjt	notes	exact	apālibodhāya	0	0	0	0	0	0	
+bjt	notes	exact	apalibodhāya	0	0	0	0	0	0	
+bjt	notes	exact	santīraṇāya	0	0	0	0	0	0	
+bjt	notes	exact	sūpatthāya	0	0	0	0	0	0	
+bjt	notes	exact	sūpaṭṭhāya	0	0	0	0	0	0	
+rte	base	dṛś	yādis-	313	198	275	0	0	0	01:042
+rte	base	dṛś	yāris-	0	0	0	0	0	0	
+rte	base	dṛś	tādis-	465	387	314	0	0	0	01:078
+rte	base	dṛś	tāris-	0	0	0	0	0	0	
+rte	base	dṛś	etādis-	74	71	71	0	0	0	08:370
+rte	base	dṛś	etāris-	0	0	0	0	0	0	
+rte	base	dṛś	edis-	104	88	57	0	0	0	05:030
+rte	base	dṛś	eris-	0	0	0	0	0	0	
+rte	base	dṛś	īdis-	31	28	24	0	0	0	07:007
+rte	base	dṛś	īris-	0	0	0	0	0	0	
+rte	base	dṛś	kīdis-	79	74	48	0	0	0	01:030
+rte	base	dṛś	kīris-	2	2	1	0	0	0	26:492
+rte	base	exact	atthāya	374	310	191	127	4	0	01:338
+rte	base	exact	aṭṭhāya	0	0	0	0	0	0	
+rte	base	exact	atthāye	0	0	0	0	0	0	
+rte	base	exact	aṭṭhāye	0	0	0	0	0	0	
+rte	base	exact	atthāyā	0	0	0	0	0	0	
+rte	base	exact	hitāya	399	291	187	0	0	0	04:007
+rte	base	exact	hitāye	0	0	0	0	0	0	
+rte	base	exact	hitaya	0	0	0	0	0	0	
+rte	base	exact	hitasukhāya	0	0	0	0	0	0	
+rte	base	exact	sukhāya	683	553	264	0	0	2	04:039
+rte	base	exact	sukhāye	0	0	0	0	0	0	
+rte	base	exact	sukhāyā	0	0	0	0	0	0	
+rte	base	exact	sughāya	0	0	0	0	0	0	
+rte	base	exact	paribhogāya	1	1	1	0	0	0	32:386
+rte	base	exact	paṭibhogāya	0	0	0	0	0	0	
+rte	base	exact	adhiṭṭhānāya	8	1	4	0	0	0	31:419
+rte	base	exact	paṭividhānāya	0	0	0	0	0	0	
+rte	base	exact	mokhāya	0	0	0	0	0	0	
+rte	base	exact	mokkhāya	1	1	1	0	0	0	26:474
+rte	base	exact	apālibodhāya	0	0	0	0	0	0	
+rte	base	exact	apalibodhāya	0	0	0	0	0	0	
+rte	base	exact	santīraṇāya	0	0	0	0	0	0	
+rte	base	exact	sūpatthāya	0	0	0	0	0	0	
+rte	base	exact	sūpaṭṭhāya	0	0	0	0	0	0	
+rte	notes	dṛś	yādis-	3	3	2	0	0	0	20:110n1
+rte	notes	dṛś	yāris-	0	0	0	0	0	0	
+rte	notes	dṛś	tādis-	10	10	10	0	0	0	01:144n2
+rte	notes	dṛś	tāris-	0	0	0	0	0	0	
+rte	notes	dṛś	etādis-	2	2	2	0	0	0	08:370n1
+rte	notes	dṛś	etāris-	0	0	0	0	0	0	
+rte	notes	dṛś	edis-	7	7	7	0	0	0	07:007n1
+rte	notes	dṛś	eris-	0	0	0	0	0	0	
+rte	notes	dṛś	īdis-	668	624	642	0	0	0	01:126n3
+rte	notes	dṛś	īris-	0	0	0	0	0	0	
+rte	notes	dṛś	kīdis-	0	0	0	0	0	0	
+rte	notes	dṛś	kīris-	0	0	0	0	0	0	
+rte	notes	exact	atthāya	3	3	3	0	0	0	07:038n1
+rte	notes	exact	aṭṭhāya	0	0	0	0	0	0	
+rte	notes	exact	atthāye	0	0	0	0	0	0	
+rte	notes	exact	aṭṭhāye	0	0	0	0	0	0	
+rte	notes	exact	atthāyā	0	0	0	0	0	0	
+rte	notes	exact	hitāya	2	2	2	0	0	0	13:101n1
+rte	notes	exact	hitāye	0	0	0	0	0	0	
+rte	notes	exact	hitaya	0	0	0	0	0	0	
+rte	notes	exact	hitasukhāya	0	0	0	0	0	0	
+rte	notes	exact	sukhāya	1	1	1	0	0	0	13:101n1
+rte	notes	exact	sukhāye	0	0	0	0	0	0	
+rte	notes	exact	sukhāyā	0	0	0	0	0	0	
+rte	notes	exact	sughāya	0	0	0	0	0	0	
+rte	notes	exact	paribhogāya	0	0	0	0	0	0	
+rte	notes	exact	paṭibhogāya	0	0	0	0	0	0	
+rte	notes	exact	adhiṭṭhānāya	0	0	0	0	0	0	
+rte	notes	exact	paṭividhānāya	0	0	0	0	0	0	
+rte	notes	exact	mokhāya	0	0	0	0	0	0	
+rte	notes	exact	mokkhāya	0	0	0	0	0	0	
+rte	notes	exact	apālibodhāya	0	0	0	0	0	0	
+rte	notes	exact	apalibodhāya	0	0	0	0	0	0	
+rte	notes	exact	santīraṇāya	0	0	0	0	0	0	
+rte	notes	exact	sūpatthāya	0	0	0	0	0	0	
+rte	notes	exact	sūpaṭṭhāya	0	0	0	0	0	0	
+bilara	base	dṛś	yādis-	315	70	301	0	0	0	kv3.1:3.3
+bilara	base	dṛś	yāris-	0	0	0	0	0	0	
+bilara	base	dṛś	tādis-	491	300	459	0	0	0	kv3.1:3.3
+bilara	base	dṛś	tāris-	0	0	0	0	0	0	
+bilara	base	dṛś	etādis-	76	60	76	0	0	0	kv17.9:10.1
+bilara	base	dṛś	etāris-	0	0	0	0	0	0	
+bilara	base	dṛś	edis-	122	78	115	0	0	0	bv1:5.2
+bilara	base	dṛś	eris-	0	0	0	0	0	0	
+bilara	base	dṛś	īdis-	21	17	19	0	0	0	dn30:2.18.13
+bilara	base	dṛś	īris-	0	0	0	0	0	0	
+bilara	base	dṛś	kīdis-	80	64	75	0	0	0	kv21.6:1.7
+bilara	base	dṛś	kīris-	2	2	2	0	0	0	thig14.1:20.3
+bilara	base	exact	atthāya	380	236	352	135	4	0	kv1.1:339.7
+bilara	base	exact	aṭṭhāya	0	0	0	0	0	0	
+bilara	base	exact	atthāye	0	0	0	0	0	0	
+bilara	base	exact	aṭṭhāye	0	0	0	0	0	0	
+bilara	base	exact	atthāyā	1	1	1	0	0	0	ud4.8:2.5
+bilara	base	exact	hitāya	399	170	382	0	0	0	kv1.1:339.7
+bilara	base	exact	hitāye	0	0	0	0	0	0	
+bilara	base	exact	hitaya	0	0	0	0	0	0	
+bilara	base	exact	hitasukhāya	0	0	0	0	0	0	
+bilara	base	exact	sukhāya	913	534	629	0	0	0	ds1.1:4.1
+bilara	base	exact	sukhāye	0	0	0	0	0	0	
+bilara	base	exact	sukhāyā	65	24	65	0	0	0	an3.51:1.5
+bilara	base	exact	sughāya	0	0	0	0	0	0	
+bilara	base	exact	paribhogāya	1	1	1	0	0	0	tha-ap312:1.4
+bilara	base	exact	paṭibhogāya	0	0	0	0	0	0	
+bilara	base	exact	adhiṭṭhānāya	8	1	8	0	0	0	ps1.9:1.2
+bilara	base	exact	paṭividhānāya	0	0	0	0	0	0	
+bilara	base	exact	mokhāya	0	0	0	0	0	0	
+bilara	base	exact	mokkhāya	0	0	0	0	0	0	
+bilara	base	exact	apālibodhāya	0	0	0	0	0	0	
+bilara	base	exact	apalibodhāya	0	0	0	0	0	0	
+bilara	base	exact	santīraṇāya	1	1	1	0	0	0	ne37:526.1
+bilara	base	exact	sūpatthāya	0	0	0	0	0	0	
+bilara	base	exact	sūpaṭṭhāya	0	0	0	0	0	0	
+bilara	notes	dṛś	yādis-	4	4	2	0	0	0	an3.40:1.10
+bilara	notes	dṛś	yāris-	0	0	0	0	0	0	
+bilara	notes	dṛś	tādis-	18	18	10	0	0	0	an4.24:7.5
+bilara	notes	dṛś	tāris-	0	0	0	0	0	0	
+bilara	notes	dṛś	etādis-	2	2	2	0	0	0	an4.4:5.6
+bilara	notes	dṛś	etāris-	0	0	0	0	0	0	
+bilara	notes	dṛś	edis-	4	4	4	0	0	0	ja484:12.1
+bilara	notes	dṛś	eris-	0	0	0	0	0	0	
+bilara	notes	dṛś	īdis-	7	7	6	0	0	0	vb16:256.2
+bilara	notes	dṛś	īris-	0	0	0	0	0	0	
+bilara	notes	dṛś	kīdis-	2	2	2	0	0	0	mil6.3.1:13.1
+bilara	notes	dṛś	kīris-	0	0	0	0	0	0	
+bilara	notes	exact	atthāya	1	1	1	0	0	0	pli-tv-bi-vb-pj5:1.25
+bilara	notes	exact	aṭṭhāya	0	0	0	0	0	0	
+bilara	notes	exact	atthāye	0	0	0	0	0	0	
+bilara	notes	exact	aṭṭhāye	0	0	0	0	0	0	
+bilara	notes	exact	atthāyā	0	0	0	0	0	0	
+bilara	notes	exact	hitāya	7	7	3	0	0	0	an8.38:2.1
+bilara	notes	exact	hitāye	0	0	0	0	0	0	
+bilara	notes	exact	hitaya	0	0	0	0	0	0	
+bilara	notes	exact	hitasukhāya	0	0	0	0	0	0	
+bilara	notes	exact	sukhāya	3	3	3	0	0	0	an8.38:2.1
+bilara	notes	exact	sukhāye	0	0	0	0	0	0	
+bilara	notes	exact	sukhāyā	0	0	0	0	0	0	
+bilara	notes	exact	sughāya	0	0	0	0	0	0	
+bilara	notes	exact	paribhogāya	0	0	0	0	0	0	
+bilara	notes	exact	paṭibhogāya	0	0	0	0	0	0	
+bilara	notes	exact	adhiṭṭhānāya	0	0	0	0	0	0	
+bilara	notes	exact	paṭividhānāya	0	0	0	0	0	0	
+bilara	notes	exact	mokhāya	0	0	0	0	0	0	
+bilara	notes	exact	mokkhāya	0	0	0	0	0	0	
+bilara	notes	exact	apālibodhāya	0	0	0	0	0	0	
+bilara	notes	exact	apalibodhāya	0	0	0	0	0	0	
+bilara	notes	exact	santīraṇāya	0	0	0	0	0	0	
+bilara	notes	exact	sūpatthāya	0	0	0	0	0	0	
+bilara	notes	exact	sūpaṭṭhāya	0	0	0	0	0	0	

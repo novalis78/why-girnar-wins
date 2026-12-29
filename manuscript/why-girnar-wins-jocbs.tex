@@ -1,0 +1,533 @@
+%!TEX TS-program = xelatex
+\documentclass[10pt]{article}
+
+\usepackage[a4paper,top=1.04in,bottom=1.04in,left=1.18in,right=1.18in,headheight=14pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{LibertinusSerif}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  ItalicFont=*-Italic,
+  BoldFont=*-Bold,
+  BoldItalicFont=*-BoldItalic,
+  Ligatures=TeX,
+  Numbers=Lining
+]
+\setsansfont{LibertinusSans}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  ItalicFont=*-Italic,
+  BoldFont=*-Bold
+]
+\setmonofont{LibertinusMono}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  Scale=0.84
+]
+
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage[hidelinks,
+  pdftitle={Why Girnār Wins: Negative Controls and the Limits of Locating Pāli Through Aśokan Epigraphy},
+  pdfauthor={Lennart Lopin}
+]{hyperref}
+\usepackage{xcolor}
+\usepackage[bottom,hang,flushmargin]{footmisc}
+
+% Generous float parameters so tables/figures stay in their home sections
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+
+% Authentic JOCBS (Oxford Centre for Buddhist Studies) print styling:
+% matches Karpik (2023, JOCBS 23) and Levman (2019, JOCBS 17).
+\definecolor{ink}{HTML}{181E24}
+\definecolor{muted}{HTML}{55606B}
+
+\setstretch{1.15}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1.5em}
+\setlength{\footnotesep}{5pt}
+\renewcommand{\footnoterule}{\kern-3pt \hrule width 2.2in height 0.4pt \kern 4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\footnotesize\scshape Why Girnār Wins}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\footnotesize\color{muted}Manuscript prepared for submission to the \emph{Journal of the Oxford Centre for Buddhist Studies} \enspace$\cdot$\enspace December 2026}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% JOCBS bold left-aligned section headings and italic subsections
+\titleformat{\section}[block]
+  {\normalfont\large\bfseries}
+  {\thesection.\hspace{0.5em}}{0pt}{}
+\titlespacing*{\section}{0pt}{18pt plus 4pt minus 2pt}{7pt plus 2pt}
+
+\titleformat{\subsection}[block]
+  {\normalfont\normalsize\itshape\bfseries}
+  {\thesubsection\hspace{0.5em}}{0pt}{}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{4pt plus 1pt}
+
+\captionsetup{
+  font={small},
+  labelfont={bf},
+  labelsep=period,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=6pt
+}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\begin{document}
+\thispagestyle{plain}
+
+% ==================== JOCBS FRONT PAGE ====================
+\vspace*{4pt}
+\begin{center}
+  {\LARGE\bfseries Why Girnār Wins:\\[2pt]
+   Negative Controls and the Limits of Locating Pāli\\[2pt]
+   Through Aśokan Epigraphy}\\[10pt]
+  {\large\itshape Lennart Lopin}\\[3pt]
+  {\small\color{muted}Independent Scholar, Sarasota, FL, USA \enspace$\cdot$\enspace ORCID: \href{https://orcid.org/0009-0001-2751-2060}{0009-0001-2751-2060}}
+\end{center}
+
+\vspace{8pt}
+\begin{quote}\small\setstretch{1.05}
+\noindent\textbf{\textsc{Abstract}—}A long-standing paradox of Buddhist philology is geographical: the discourses of the Pāli canon are overwhelmingly set in Kosala and Magadha, yet their language consistently resembles Aśoka’s third-century~\textsc{bce} rock edicts at Girnār in Gujarat—more than 1,300 kilometres to the west—more closely than any other regional recension. For over a century, this affinity has anchored arguments for a western origin or redaction of Pāli, while critics have countered either by pooling northern and northwestern Aśokan edicts to outweigh Girnār or by turning to later central-western epigraphic Prakrit. Yet neither camp has systematically tested whether epigraphic similarity of this kind can recover geographical provenance at all.
+
+Drawing on a collated parallel corpus of Aśoka’s Major and Minor Rock Edicts, 639 non-royal Middle Indo-Aryan inscriptions from central, western, and southern India, and four complete electronic editions of the Pāli Nikāyas and \emph{Vinaya}, we put the localisation inference itself on trial. Three findings reshape the debate. First, the method fails on inscriptions whose locations are already known: the similarity measure that selects Girnār for Pāli also selects Girnār for Bhārhut (misplacing it by 1,109~km), Kanaganahalli (855~km), and Amarāvatī (1,174~km); in hold-out proximity tests among Aśoka’s own rocks, Kālsī fails twelve times in fifteen, and Brāhmī-only geographic accuracy collapses to chance (50.0\%) if Jaugaḍa alone is omitted. On a single hill at Eṟṟaguḍi, two Aśokan series flip \emph{r} and \emph{l} across four identical words. Second, on content vocabulary, Girnār’s advantage is a composite of shared Old Indo-Aryan retentions, Brāhmī orthographic conventions, and scribal quirks: symmetrically removing thirteen verified carver errors and lexical mismatches and neutralising three eastern or scribal consonant distinctions (\emph{r/l}, \emph{s/ś/ṣ}, \emph{n/ṇ}) plus optional pre-stop anusvāra omission turns Girnār’s lead over Kālsī ($+19.8$ to $-2.3$ percentage points), Eṟṟaguḍi ($+9.6$ to $-1.2$), and Jaugaḍa ($+3.9$ to $-5.2$) negative, while neutralising postconsonantal \emph{Cr} flips Shāhbāzgaṛhī ($-1.8$). In out-of-sample cross-validation across 370 lexical disagreements, anonymous spelling features alone decisively beat knowing the inscription’s site (Brier loss 0.518 vs.\ 0.591; adding site labels gains 0.001). Conversely, on positive western innovations peculiar to Girnār (\emph{-tp-}, \emph{tārisa}, \emph{vrachhā}, \emph{kṣ}~$>\,$~\emph{ch}, \emph{st}~$>\,$~\emph{sṭ}, unassimilated \emph{Cr}), Pāli systematically disagrees with Girnār. Third, rival counter-arguments rest on comparable artefacts: pooling three northern sites beats Girnār purely through union inflation (both in Edict~IV and across the remaining thirteen edicts, where Girnār paired with any two northern sites reaches 72.2–77.0\%), while Jaugaḍa’s apparent stem closeness to Pāli ($+3.9$ percentage points vs.\ Dhauli’s $+20.7$) is a cliff-weathering illusion—across all 30 stems preserved at both Kaliṅga rocks, Dhauli and Jaugaḍa disagree zero times.
+
+One genuine site-level signal survives every control: grammatical words and inflections (\emph{-o/-e}, \emph{yo hi koci}, \emph{tamhi}, dative \emph{-āya}), where site identity reverses the out-of-sample ranking and beats anonymous spelling rules (Brier 0.699 vs.\ 0.745). Yet non-royal donor inflections across twelve sites still fail to separate southern from western India and collapse when a single title (\emph{gahapati}, ‘householder’) is withheld. Aśoka’s inscriptions therefore do not place Pāli’s birthplace in Gujarat. Instead, they expose a striking linguistic mismatch: Pāli combines eastern stories and eastern grammatical relics (such as \emph{bhikkhave} and \emph{seyyathāpi}) with widely shared non-eastern consonants and a uniform, western-looking set of endings—the signature of a monastic recitation language standardised across regions, not the native speech of any single site on Aśoka’s map.
+
+\vspace{7pt}
+\noindent\textbf{\textsc{Keywords:}} Pāli origins, Aśokan inscriptions, Girnār, Epigraphic Prakrit, Middle Indo-Aryan dialectology, negative controls, computational philology.
+\end{quote}
+\clearpage
+
+% ==================== SECTION 1 ====================
+\section{The Girnār Paradox and Its Untested Assumption}
+
+Open the \emph{Majjhima Nikāya} almost anywhere and the geography is northeastern India: Sāvatthī, Rājagaha, Vesālī, Kapilavatthu.\footnote{Hundreds of canonical discourses are framed at Sāvatthī (Kosala) alone (Malalasekera 1937–38, s.v.\ \emph{Sāvatthi}). The straight-line distance from Sāvatthī to Girnār is approximately 1,346~km.} Open Aśoka’s fourteen Major Rock Edicts—inscribed roughly a century and a half after the Buddha’s death across the Mauryan empire—and the linguistic geography turns inside out. At Kālsī in the Himalayan foothills, at Dhauli and Jaugaḍa on the coast of Kaliṅga, and on the Mauryan pillars of the Gangetic plain, imperial scribes routinely write \emph{lājā} (‘king’) for \emph{rājā}, \emph{mige} (‘deer’) for \emph{mago}, and \emph{aṭha} (‘matter, welfare’) for \emph{attha}. Far to the west, on a granite boulder beside Mount Girnār in Saurāṣṭra, we encounter instead the familiar combination of \emph{r} distinct from \emph{l}, dental \emph{s}, dental \emph{tth}, and masculine nominatives in \emph{-o} that looks unmistakably like canonical Pāli (Hultzsch 1925; Sircar 1979: 7–39).
+
+For over a century, this mismatch has been the fulcrum of the debate over how Pāli came into being. Following R.\ Otto Franke (1902), Wilhelm Geiger (1916), and Heinrich Lüders (1954), the classic Göttingen synthesis articulated by Heinz Bechert (1980), K.\ R.\ Norman (1980, 1983, 1989, 1997), Oskar von Hinüber (1982, 1983, 2001), and Thomas Oberlies (2001, 2019) views Pāli as a composite literary language: discourses first composed and recited in an eastern Middle Indo-Aryan idiom were gradually transposed into a western or west-central dialect as Buddhism spread westward, leaving unmistakable eastern grammatical fossils (‘Māgadhisms’) embedded inside a westernised shell.
+
+In the pages of this journal and closely related work, that consensus has been vigorously challenged from three distinct angles. First, Richard Gombrich (2018) and Stefan Karpik (2019) have revived T.\ W.\ Rhys Davids’ older thesis (Rhys Davids and Stede 1921–25: foreword) that Pāli reflects a conservative, supraregional Kosalan idiom close to the Buddha’s own speech; more recently, Karpik (2023) has argued that the post-Aśokan ‘central-western epigraphic Prakrit’ identified by Richard Salomon (1998: 76–80) should itself be recognised as a later reflex of Epigraphic Pāli. Second, Bryan Levman (2010: 86; 2014: 52; 2019: 70) compared the regional recensions of Aśoka’s Fourth Rock Edict with Pāli and reported that the three northern and northwestern versions taken together (Kālsī, Shāhbāzgaṛhī, and Mānsehrā) share 43\% of diagnostic features with Pāli against only 19\% for Girnār, arguing for an earlier northeastern \emph{koine} affected by diffusion. Third, Patrick Zeitlhuber (2024) has brought formal dialectometry to Aśoka’s edicts, clustering the imperial recensions quantitatively.
+
+Beneath nearly all of these arguments—whether pro-western, pro-northern, or pro-Kosalan—lies an untested methodological assumption: \emph{that measuring lexical and phonological proximity to Aśoka’s regional rock edicts is a valid instrument for locating where Pāli formed.} Before arguing over which rock wins the count, historical linguistics requires two prior safeguards.
+
+The first safeguard is conceptual. Asking ‘where did Pāli originate?’ collapses four historically separable stages whose geographies need not coincide: (1)~\emph{speech}, the spoken registers open to the Buddha and his interlocutors in the fifth century~\textsc{bce}; (2)~\emph{recitation}, the oral varieties in which early monastic communities memorised and exchanged teachings; (3)~\emph{compilation}, the redactional process through which the Theravāda collections acquired their remarkably uniform grammatical surface; and (4)~\emph{transmission}, the two millennia of manuscript copying, commentarial glossing, abbreviation, and print standardisation separating ancient India from modern editions. Inscriptions directly witness attested written conventions of the third century~\textsc{bce} and later. Modern printed canons—Burmese, Sinhala, Thai, and European—stand at the far end of Stage~4; comparing them against ancient stones serves strictly as a \emph{transmission control} (testing whether modern editorial preferences manufacture apparent dialect affinities), never as a direct window onto Stage~1.
+
+The second safeguard is empirical: \emph{negative controls}. If lexical agreement with Aśoka’s rock edicts reliably recovers geographical provenance, then applying the same procedure to ancient Indian inscriptions whose archaeological findspots are independently known should point back to the right regions. Conversely, if the method pulls central and southern Indian monuments a thousand kilometres west to Gujarat, or fails to locate Aśoka’s own rocks when their coordinates are hidden, then a high Pāli–Girnār score cannot establish a Gujarati homeland—no matter how large the sample or how clean the arithmetic.
+
+This study conducts that audit. Section~2 tests epigraphic localisation on known-location royal and non-royal inscriptions, including the central-western and Deccan corpus central to Salomon (1998) and Karpik (2023). Section~3 audits the Aśokan–Pāli lexical comparison itself, symmetrically correcting thirteen verified epigraphic anomalies, exposing a rock-weathering artefact between Dhauli and Jaugaḍa, and separating shared Old Indo-Aryan retentions from distinctively Girnār innovations. Section~4 uses out-of-sample cross-validation to contrast content stems against grammatical words and evaluates whether non-royal donor inflections can localise unseen sites. Section~5 re-examines Levman’s northern pooling argument (both in Edict~IV and across the remaining thirteen edicts) alongside modern edition variance and target-list constraints. Section~6 draws out what the surviving evidence genuinely permits—and what new discovery would be required to settle the remaining ambiguity.
+
+% ==================== SECTION 2 ====================
+\section{Known-Location Negative Controls}
+
+A geographical method must earn its map on material whose geography is known before it is applied to a literary canon whose geography is disputed. We ran three independent negative controls on early Middle Indo-Aryan inscriptions with secure archaeological provenance: (1)~a hold-out proximity test among Aśoka’s seven Major Rock series themselves, (2)~an external transfer test applying Aśokan profile matching to non-royal Buddhist inscriptions from central, western, and southern India, and (3)~a within-site control across eighteen copies of Minor Rock Edict~I and two series carved on the same hill at Eṟṟaguḍi.
+
+\subsection{Can Aśokan Similarity Locate an Aśokan Rock?}
+
+We collated 9,687 lexical units across 92 surviving edict versions of the seven Major Rock series (Girnār, Kālsī, Shāhbāzgaṛhī, Mānsehrā, Dhauli, Jaugaḍa, and Eṟṟaguḍi) from Hultzsch (1925) and Sircar (1979).\footnote{Edict~IV was held out from the main lexical comparisons because it served to develop the alignment protocol and forms the basis of Levman (2010); we evaluate Edict~IV separately in Section~5.1. Excluding names, titles, particles, administrative formulas, damaged or bracketed forms, and lexically distinct synonyms (e.g.\ Girnār \emph{paṃthesū} vs.\ Jaugaḍa \emph{magesu}, both ‘along the roads’, in Edict~II) leaves 570 aligned content-word \emph{positions} attested undamaged at two or more sites, grouped into lexical \emph{families} so that repeated occurrences of a root carry equal weight.} To test whether linguistic agreement tracks physical proximity, we held out each of the seven inscriptions in turn as an ‘unknown’ query and compared it against every pair of the remaining six sites ($\binom{6}{2}=15$ pairwise triads per site; 105 triads overall). Within each triad, we restricted comparison to positions attested cleanly at all three rocks (requiring at least ten families; all 105 triads qualified) and asked whether the linguistically closer inscription was also the geographically nearer one by great-circle distance.\footnote{Site coordinates follow Archaeological Survey of India and UNESCO locators, using mean Earth radius 6,371.0088~km. Great-circle distance does not reconstruct ancient travel routes, though enforcing a 100~km minimum distance margin between the two comparators yields virtually identical accuracy (72.0\% across 93 triads).}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_controls.pdf}
+  \caption{Known-location negative controls. \emph{Panel~A:} Applying the Aśokan similarity profile to non-royal Buddhist inscriptions with known findspots pulls Bhārhut (1,109~km), Kanaganahalli (855~km), and Amarāvatī (1,174~km) directly to Girnār. \emph{Panel~B:} Hold-out proximity test across all 105 triads among the seven Aśokan Major Rock series (scoring a win as 1, tie as 0.5, loss as 0). While overall accuracy is 71.9\% (71 wins, 9 ties, 25 losses), Kālsī succeeds only once in fifteen trials.}
+  \label{fig:controls}
+\end{figure}
+
+Across all 105 triads, the linguistically closer rock was geographically nearer 71 times, farther 25 times, and tied 9 times—an accuracy of 71.9\% (counting ties as 0.5; Figure~\ref{fig:controls}B).\footnote{Dispensing with the requirement of a Pāli parallel across all 570 positions leaves Kālsī at 1/15; repeating the test on the expanded whole-book alignment gives 70 wins, 6 ties, and 29 losses, again with Kālsī at 1/15.} Inspection of individual sites and permutation controls shows how deceptive that headline average is:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=4pt]
+  \item \emph{Kālsī fails catastrophically as a northern locator.} Located in Uttarakhand in northern India, Kālsī was matched to the nearer rock only \emph{once} in fifteen trials (1 win, 2 ties, 12 losses). Given a choice between Mānsehrā (609~km northwest) and Eṟṟaguḍi (1,702~km south in Āndhradeśa) across 91 shared positions (49 families), Kālsī agreed with Eṟṟaguḍi alone in 39 positions and with Mānsehrā alone in just 4—favouring the rock nearly three times farther away by 37.7 percentage points. Using Kālsī as a proxy for northern Indian speech assumes a geographical reliability that Kālsī fails to exhibit even for its own century.
+  \item \emph{Script conventions inflate apparent geography.} Shāhbāzgaṛhī and Mānsehrā are neighbours in the northwest and the only two rocks inscribed in Kharoṣṭhī. Permuting all seven texts freely across all seven coordinates yields $7!=5,040$ assignments, of which 178 equal or exceed 71.9\% ($p=0.035$). Restricting permutations so that Kharoṣṭhī texts remain at Kharoṣṭhī sites and Brāhmī texts at Brāhmī sites ($2!\times 5!=240$ assignments) raises the chance baseline from 50.0\% to 59.7\%, and 45 of 240 assignments do at least as well ($p=0.188$).
+  \item \emph{Brāhmī geographic signal depends on a single pair in Kaliṅga.} Restricting the test to the five Brāhmī sites (30 triads) yields 70.0\% (2 of 120 permutations), driven wholly by the near-identical Kaliṅga neighbours Dhauli and Jaugaḍa (each 6/6). Omitting Jaugaḍa alone drops accuracy across the remaining four Brāhmī sites to exactly \textbf{50.0\%}—indistinguishable from chance (Table~\ref{tab:controls}).
+\end{enumerate}
+
+\subsection{External Transfer: Misplacing Bhārhut, Kanaganahalli, and Amarāvatī}
+
+Next we step outside the royal chancery—directly into the post-Aśokan non-royal Prakrit inscriptions that Salomon (1998: 76–80) designates ‘central-western epigraphic Prakrit’ and that Karpik (2023) proposes to merge into Epigraphic Pāli. We compiled 639 epigraphic records from Bhārhut (224 records from Lüders, Waldschmidt, and Mehendale 1963), Pauni (30 records from Deo and Joshi 1972), and twelve Sātavāhana-period cave and stūpa complexes in the DHARMA epigraphic corpus prepared by Andrew Ollett and colleagues (385 records across the western Deccan and Āndhradeśa).\footnote{Personal names, damaged or bracketed tokens, and court-issued grants were excluded from the primary external transfer panel, leaving 136 eligible inscriptions across eight diagnostic phonological settings (\emph{rāj-} ‘king’, \emph{nagara} ‘city’, \emph{putra} ‘son’, \emph{brāhmaṇa} ‘brahmin’, \emph{dharma} ‘teaching/law’, \emph{artha} ‘welfare’, \emph{karma} ‘action’, \emph{sarva} ‘all’).}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Known-Location Negative Controls: Non-Royal Transfer to Aśokan Rocks and Aśokan Hold-Out Permutations.}
+  \label{tab:controls}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l c l l r r@{}}
+    \toprule
+    \multicolumn{6}{@{}l}{\textbf{Panel A. Non-royal Buddhist inscriptions matched to the seven Aśokan rock profiles}} \\
+    \midrule
+    Query monument & Settings & Winning rock(s) & Nearest rock & Error (km) & Best poss.\ (km) \\
+    \midrule
+    Bhārhut (central)        & 5 & \textbf{Girnār}       & Jaugaḍa  & 1,109 & 684 \\
+    Kanaganahalli (southern) & 5 & \textbf{Girnār}       & Eṟṟaguḍi & 855   & 193 \\
+    Amarāvatī (southern)     & 3 & \textbf{Girnār}       & Eṟṟaguḍi & 1,174 & 334 \\
+    Junnar (western)         & 5 & Kālsī, Jaugaḍa        & Girnār   & 1,150 & 438 \\
+    Kārlē (western)          & 5 & Girnār, Shāh., Māns.  & Girnār   & 436   & 436 \\
+    Kuḍā (western)           & 6 & Girnār                & Girnār   & 451   & 451 \\
+    Nāśik (western)          & 3 & Girnār                & Girnār   & 383   & 383 \\
+    \midrule
+    \multicolumn{6}{@{}l}{\textbf{Panel B. Aśokan hold-out triad proximity tests and site-permutation controls}} \\
+    \midrule
+    Test scope & Triads & Actual accuracy & Mean permuted & $\ge$ Actual & Permutations \\
+    \midrule
+    All seven rocks (free)        & 105 & 71.9\% & 50.0\% & 178 & 5,040 \\
+    All seven (within script)     & 105 & 71.9\% & 59.7\% & 45  & 240 \\
+    Five Brāhmī rocks only        & 30  & 70.0\% & 50.0\% & 2   & 120 \\
+    Brāhmī without Jaugaḍa        & 12  & \textbf{50.0\%} & 50.0\% & — & — \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{3pt}
+  \begin{minipage}{\textwidth}\footnotesize
+  \emph{Notes:} Panel~A reports all seven non-royal monuments meeting the minimum coverage floor ($\ge 3$ settings across $\ge 2$ feature groups) using unmarked plain readings outside personal names (\texttt{transport-places.tsv}). Removing the single lexical item \emph{rāj-} (‘king’) eliminates every sole Girnār win across all five surviving sites. Panel~B reports the hold-out triad proximity tests (\texttt{permutation.tsv}, \texttt{delete-site.tsv}); ties receive 0.5 credit.
+  \end{minipage}
+\end{table}
+
+Two observations stand out in Table~\ref{tab:controls} (Panel~A) and Figure~\ref{fig:controls}A. First, the usable lexical overlap between short, formulaic donative records and Aśoka’s prose is inherently small—just three to six diagnostic phonological settings per site (five at Bhārhut: \emph{rāj-}, \emph{putra}, \emph{brāhmaṇa}, \emph{dharma}, \emph{artha}). That sparseness is itself a central empirical constraint on epigraphic localisation: because early non-royal inscriptions consist largely of donor names and brief gift formulas, \emph{any} lexical bridge to Aśoka rides on a handful of recurring nouns. Second, within that overlap, \textbf{five of the seven monuments select Girnār as sole winner—including Bhārhut in central India (misplaced by 1,109~km), Kanaganahalli in Karnataka (855~km), and Amarāvatī in Āndhradeśa (1,174~km)}, while Junnar in the western Deccan is assigned to Kālsī and Jaugaḍa (1,150~km away). Only two of the seven monuments uniquely pick their nearest Aśokan rock.
+
+Moreover, the mechanism behind Girnār’s pull is completely transparent: \textbf{removing a single word, \emph{rāj-} (‘king’), eliminates every sole Girnār win across all surviving external sites.} Across central and southern India, later epigraphic Prakrit routinely combines retained \emph{r} in \emph{rājā} with assimilated consonant clusters in \emph{puta} (‘son’) and \emph{dhama} (‘teaching’). Against Aśoka’s sparse seven-rock grid, Girnār happens to be the lone site whose profile readily accommodates that widely diffused combination—making a pan-Indian non-Māgadhī spelling habit look spuriously Gujarati. This reinforces Salomon’s (1998: 76–80) point that central-western epigraphic Prakrit operated as a broad supraregional written idiom across central and peninsular India, while cautioning against Karpik’s (2023) inference that sharing such conservative features with Pāli identifies a single early spoken dialect.
+
+\subsection{One Hill, Two Dialects: Minor Rock Edict I and Eṟṟaguḍi}
+
+Even at a fixed geographical coordinate, Aśokan orthography reflects chancery transmission as strongly as local speech. Across eighteen copies of Minor Rock Edict~I spanning northern, central, and southern India, we audited six etymological \emph{r}-roots (\emph{sātireka} ‘more than’, \emph{saṃvatsara} ‘year’, \emph{antara} ‘interval’, \emph{ā-rādh} ‘attain’, \emph{udāra} ‘great’, \emph{cira-} ‘long-lasting’) using only undamaged, non-bracketed readings agreeing across editions (55 site-by-root cells across 15 sites). Within any single copy, the choice of \emph{r} versus \emph{l} is tightly coherent: only 10 of 86 within-copy root pairs disagree (vs.\ 42.9 expected under permutation across sites, $p < 10^{-4}$), and masking one root allows the remaining roots on the same stone to predict its liquid with 91.7\% accuracy.
+
+Yet when we hold the physical hill strictly constant at \textbf{Eṟṟaguḍi} and switch proclamations, that convention reverses across four directly matched words (Sircar 1979: 19–36):
+\begin{center}\small
+  \begin{tabular}{@{}l l l@{}}
+    \toprule
+    Gloss & Eṟṟaguḍi Minor Edicts I–II & Eṟṟaguḍi Major Rock Edicts \\
+    \midrule
+    ‘long-lasting’     & \emph{cira-}         & \emph{cila-} (V, VI) \\
+    ‘attain heaven’    & \emph{ārādhetave}    & \emph{[ā]lādhaya[tu]} (VI) \\
+    ‘imperial officer’ & \emph{rajūke}        & \emph{lājūke} (III) \\
+    ‘elders, teachers’ & \emph{garūsu}        & \emph{gulu} (XIII) \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+Etymological \emph{l} (\emph{kāla} ‘time’, \emph{vipula} ‘abundant’) remains \emph{l} in both series. Across 1,073 unmarked tokens in the Major Edicts at Eṟṟaguḍi, written \emph{r} occurs zero times; across 145 unmarked tokens in the Minor Edicts on the same rock complex, \emph{r} occurs eighteen times. Local speech in third-century Kurnool cannot by itself explain why two imperial dispatches engraved on one hill flipped every matched \emph{r/l} contrast. A rock edict records the interaction of a dispatched exemplar, a chancery convention, and a local redactor—not an unfiltered dialect survey of its neighbourhood.
+
+% ==================== SECTION 3 ====================
+\section{Anatomy of Girnār’s Lexical Lead}
+
+If Aśokan similarity fails as a geographical compass, why does Girnār still outscore every other individual rock against canonical Pāli? To answer without circularity, we audited all 570 aligned content-word positions across four complete electronic editions of the four principal Nikāyas (\emph{Dīgha}, \emph{Majjhima}, \emph{Saṃyutta}, \emph{Aṅguttara}) and the \emph{Vinaya}: the Burmese Chaṭṭha Saṅgāyana text of the Vipassana Research Institute (VRI), the Sri Lankan Buddha Jayanti Tripitaka (BJT), the Royal Thai edition (RTE), and SuttaCentral’s Mahāsaṅgīti text (MS).\footnote{To recover repeated canonical formulas without excluding recurring prose, each pair of editions was aligned by bidirectional minimum word-edit distance across all five collections, retaining only quadruples aligned identically in both directions across all six edition pairs (44,441 aligned canonical positions, recovering 470 of the 570 edict slots). Results are weighted equally by lexical family so repeated words (e.g.\ \emph{pāsaṇḍa} ‘sect’ in Edict~XII or two mentions of ‘deer’ in Edict~I) cannot multiply their vote.}
+
+Raw surface counts look emphatic: in VRI, Girnār leads Kālsī by $+19.82$ percentage points across 207 shared stems (95 families: 33 Girnār wins, 50 ties, 12 Kālsī wins), leads Dhauli by $+20.66$, Mānsehrā by $+15.95$, Shāhbāzgaṛhī by $+15.39$, Eṟṟaguḍi by $+9.60$, and Jaugaḍa by $+3.90$. Line-by-line epigraphic and historical-linguistic auditing uncovers three distinct layers hidden inside those totals.
+
+\subsection{Epigraphic Cleanup and Brāhmī Orthography}
+
+Inspecting every residual non-tie disagreement across all six site pairs uncovered thirteen verifiable epigraphic anomalies—carver errors, scribal haplographies, and non-cognate lexeme or tense substitutions—that should never be scored as phonological dialect traits. Applying exclusion strictly \emph{symmetrically} (whether an error favours or penalises Girnār) removes seven tokens from Girnār–Kālsī, six from Girnār–Shāhbāzgaṛhī, four from Girnār–Mānsehrā, and two from Girnār–Eṟṟaguḍi:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=4pt]
+  \item \emph{Carver errors favouring Girnār:} Kālsī \emph{punāti} for \emph{pūjayati} (‘honours’, XII~H), truncated \emph{ṣama} missing \emph{-na} for \emph{samaṇā} (‘ascetics’, XIII~G), haplography \emph{shushā} missing \emph{-su-} for \emph{shushushā} (‘obedience’, XIII~G, immediately following \emph{mātā-piti-shushushā} on the same line), \emph{gadhā} for \emph{ladhā} (‘obtained’, XIII~U); Shāhbāzgaṛhī \emph{sasu} for \emph{sadhu} (‘good’, I~E) and \emph{garan-} for \emph{garah-} (‘blame’, XII~D); Mānsehrā \emph{śuti} for \emph{śudhi} (‘purity’, VII~E).
+  \item \emph{Carver errors penalising Girnār:} Girnār \emph{hāti} for \emph{hoti} (‘is’, XIII~H), \emph{pijit-} for \emph{vijit-} (‘realm’, XIII~M), \emph{vivādh-} for \emph{vividh-} (‘various’, XII~A), and \emph{daspanaṃ} with extraneous \emph{-p-} for \emph{dasanaṃ} (‘seeing’, VIII~E).
+  \item \emph{Lexical and grammatical non-equivalents:} Kālsī \emph{diśā} (‘direction’) against Girnār \emph{deśa} (‘country’, XIV~E), and Kālsī future \emph{kachhāmi} ($<$~OIA \emph{karṣyāmi}, ‘I shall act’) against Girnār present \emph{karomi} (‘I act’, VI~E).
+\end{itemize}
+
+A second graphic confounder is well known to Indian epigraphists yet routinely overlooked in string comparisons: early Brāhmī and Kharoṣṭhī engravers omit \emph{anusvāra} (\emph{ṃ}) unpredictably before stops and glides (Bühler 1896; Hultzsch 1925: lx, lxxiv; von Hinüber 2001: §269). Thus Girnār writes \emph{maṃgalaṃ} (‘auspicious rite’) in IX~C, F, G while Kālsī writes \emph{magalaṃ}, and the two rocks then \emph{reverse} in the very next paragraph (IX~D: Girnār \emph{magalaṃ}, Kālsī \emph{maṃgale}). In XI~E, Girnār writes a spurious double anusvāra \emph{aṃnaṃtaṃ} (‘endless’), which standard nasal assimilation collapses to \emph{anant-} against Kālsī \emph{anata}; in XII~D–H, Kālsī writes \emph{paśaḍa/pāśaḍa} (‘sect’) without anusvāra five times against Girnār \emph{pāsaṃḍa}, granting Girnār spurious wins even after sibilants are neutralised. Conversely, Girnār drops anusvāra and loses on \emph{sayamo} vs.\ Kālsī \emph{saṃyame} (‘self-restraint’, IX~G), \emph{bhāḍa} vs.\ Shāhbāzgaṛhī \emph{bhaṃḍa} (‘property’, III~D), and \emph{pāsaḍa} vs.\ Eṟṟaguḍi \emph{pāsaṃḍa} (XII~G).
+
+\subsection{Two Distinct Phonological Engines—and Zero Regional Residue}
+
+After removing the thirteen epigraphic anomalies and neutralising optional pre-stop/pre-glide anusvāra omission, we ablate the major phonological correspondences recognised by every Prakrit grammar: first the three eastern or scribal consonant distinctions—\emph{r/l}, the three sibilants \emph{s/ś/ṣ} (which includes the lower-boulder Kālsī engraver’s notorious arbitrary use of \emph{ś} and \emph{ṣ} for plain dental \emph{s} in Edicts~X–XIV: \emph{dāṣa} ‘slave’, \emph{ṣādhu} ‘good’, \emph{ṣahāya} ‘companion’, \emph{yaṣa} ‘fame’),\footnote{Hultzsch (1925: lxxiii–lxxiv) notes that from Edict~X onward the Kālsī engraver introduces \emph{ś} and \emph{ṣ} indiscriminately where the earlier portion of the boulder writes dental \emph{s}. Six of Girnār’s 33 raw family wins over Kālsī (\emph{dāsa, pāṣaṇḍa, sādhu, sahāya, samavāya, yaśas}) arise wholly or partly from this scribal quirk rather than genuine preservation of three sibilants.} and \emph{n/ṇ}—and second the retention of postconsonantal \emph{r} in \emph{Cr} clusters (tested both before vowels and at stem-cut edges, following Michelson’s 1911 analysis of Girnār \emph{pr-}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Step-by-Step Decomposition of Girnār’s Stem Advantage Over Six Aśokan Comparators (VRI, Aligned Corpus; Percentage Points).}
+  \label{tab:decomp}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r r r r r r r c@{}}
+    \toprule
+    Comparator & Raw $n$ & Clean $n$ (Fam.) & Raw & Clean & +NoNas & +3C \& NoN & +All (\emph{Cr}) & W/T/L (3C+NN) \\
+    \midrule
+    \multicolumn{9}{@{}l}{\emph{Brāhmī comparators (north, east, and south)}} \\
+    Kālsī        & 207 & 200 (95)  & $+19.8$ & $+18.6$ & $+18.3$ & $\mathbf{-2.3}$ & $+5.4$ & 12 / 70 / 13 \\
+    Dhauli       & 76  & 76 (43)   & $+20.7$ & $+20.7$ & $+20.7$ & $\mathbf{+1.4}$ & $+6.0$ & 6 / 32 / 5 \\
+    Eṟṟaguḍi     & 182 & 180 (89)  & $+9.6$  & $+11.2$ & $+11.2$ & $\mathbf{-1.2}$ & $+5.9$ & 13 / 62 / 14 \\
+    Jaugaḍa      & 84  & 84 (62)   & $+3.9$  & $+3.9$  & $+5.5$  & $\mathbf{-5.2}$ & $+2.3$ & 7 / 44 / 11 \\
+    \midrule
+    \multicolumn{9}{@{}l}{\emph{Kharoṣṭhī comparators (northwest)}} \\
+    Shāhbāzgaṛhī & 249 & 243 (111) & $+15.4$ & $+16.1$ & $+15.1$ & $+6.1$ & $\mathbf{-1.8}$ & 21 / 81 / 9 \\
+    Mānsehrā     & 206 & 202 (90)  & $+15.9$ & $+17.8$ & $+16.4$ & $+9.3$ & $\mathbf{+2.9}$ & 22 / 61 / 7 \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{3pt}
+  \begin{minipage}{\textwidth}\footnotesize
+  \emph{Notes:} Values show Girnār’s family-weighted stem match rate minus the comparator’s rate (percentage points; negative values favour the comparator). \emph{Clean} removes the thirteen symmetric epigraphic anomalies listed in the text. \emph{+NoNas} neutralises optional pre-stop/pre-glide anusvāra omission. \emph{+3C \& NoN} additionally collapses \emph{r/l}, \emph{s/ś/ṣ}, and \emph{n/ṇ}. \emph{+All (Cr)} additionally deletes postconsonantal \emph{r} (including stem-edge \emph{r}), which neutralises Kharoṣṭhī cluster retention—while simultaneously forgiving Girnār’s own unassimilated \emph{Cr} forms (\emph{putra, mitra, pravāsa}) against Brāhmī sites, explaining why the Brāhmī column rises again under \emph{+All}. Family Win/Tie/Loss counts in the last column correspond to \emph{+3C \& NoN}; under \emph{+All (Cr)}, Shāhbāzgaṛhī ties in family count at 9/93/9 (and leads by 1.8 points on weighted rates) and Mānsehrā narrows to 14/69/7.
+  \end{minipage}
+\end{table}
+
+Table~\ref{tab:decomp} and Figure~\ref{fig:decomp}A reveal an extraordinarily clean structural bifurcation:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=4pt]
+  \item \emph{Against the four Brāhmī sites (Kālsī, Dhauli, Eṟṟaguḍi, Jaugaḍa)}, neutralising just the three consonant mergers plus optional nasal omission \textbf{erases Girnār’s lexical advantage completely}. Kālsī flips from $+18.6$ to $\mathbf{-2.3}$ percentage points (13 families favouring Kālsī vs.\ 12 for Girnār), Eṟṟaguḍi flips from $+11.2$ to $\mathbf{-1.2}$ (14 vs.\ 13), Jaugaḍa drops to $\mathbf{-5.2}$ (11 vs.\ 7), and Dhauli collapses from $+20.7$ to $+1.4$ (6 vs.\ 5).
+  \item \emph{Against the two Kharoṣṭhī sites (Shāhbāzgaṛhī, Mānsehrā)}, those three mergers leave $+6.1$ and $+9.3$ points—because Kharoṣṭhī preserves \emph{Cr} clusters even more systematically than Girnār. Once postconsonantal \emph{Cr} is also neutralised, Shāhbāzgaṛhī flips to $\mathbf{-1.8}$ percentage points and Mānsehrā drops from $+17.8$ to $+2.9$.
+\end{itemize}
+
+Girnār thus wins pairwise lexical rankings \emph{by sitting at the intersection of two negatives}: it avoids eastern \emph{r~$>$~l} and Kālsī’s late-edict sibilant orthography on one flank, and avoids fuller northwestern Kharoṣṭhī sibilant and cluster preservation on the other.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_decomposition.pdf}
+  \caption{Anatomy of Girnār’s lexical lead. \emph{Panel~A:} Across Brāhmī sites, neutralising \emph{r/l}, \emph{s/ś/ṣ}, \emph{n/ṇ}, and optional anusvāra turns Girnār’s lead negative at Kālsī ($-2.3$), Eṟṟaguḍi ($-1.2$), and Jaugaḍa ($-5.2$), leaving $+1.4$ at Dhauli. Across Kharoṣṭhī sites, adding postconsonantal \emph{Cr} neutralisation flips Shāhbāzgaṛhī ($-1.8$) and cuts Mānsehrā to $+2.9$. \emph{Panel~B:} The 16.8-point apparent divergence between Dhauli ($+20.7$) and Jaugaḍa ($+3.9$) disappears completely on the 30 stems and 17 complete words preserved undamaged at both Kaliṅga rocks (0 disagreements between Dhauli and Jaugaḍa).}
+  \label{fig:decomp}
+\end{figure}
+
+\subsection{The Kaliṅga Weathering Illusion}
+
+A striking puzzle in Table~\ref{tab:decomp} calls for explanation: why does Girnār outscore Dhauli by $+20.7$ points yet outscore Jaugaḍa—located barely 130~km down the Kaliṅga coast in the identical eastern dialect—by only $+3.9$ points? A superficial reading might infer that Jaugaḍa’s vocabulary stands closer to Pāli than Dhauli’s.
+
+Comparing the two Kaliṅga rocks on identical coverage refutes that inference immediately (Figure~\ref{fig:decomp}B). Across all \textbf{30 stems (24 families)} preserved undamaged at Girnār, Dhauli, and Jaugaḍa together, \textbf{Dhauli and Jaugaḍa disagree zero times (0/30)}, yielding an identical Girnār lead of \textbf{+15.30 percentage points} against both. Across all \textbf{17 complete words (15 families)} preserved at all three sites, they again disagree \textbf{zero times (0/17)}, yielding an identical \textbf{+11.15 points}. The 16.8-point divergence between Dhauli and Jaugaḍa in unmatched pairwise tables is wholly a \emph{cliff-weathering artefact}: Jaugaḍa happened to preserve undamaged surfaces at six positions where Girnār departs from Pāli (\emph{dhruva/dhuva} ‘permanent’, \emph{mitra/mita} ‘friend’, \emph{usṭāna/uṭhāna} ‘exertion’, \emph{pratipatī/paṭipati} ‘proper conduct’, \emph{pravāsa/pavāsa} ‘journey’, \emph{susrusa/susūsa} ‘obedience’), whereas the corresponding patches on the Dhauli rock weathered away and fell outside the undamaged sample. Uneven stone preservation alone can manufacture double-digit ‘dialect’ swings whenever comparators rest on different subsets of words.
+
+\subsection{Shared Retentions versus Distinctively Girnār Innovations}
+
+In comparative historical linguistics, raw lexical similarity cannot establish genetic subgrouping because \emph{shared retentions} prove only that two varieties escaped an innovation that occurred elsewhere (Norman 1989; von Hinüber 2001: §§18–25). Retaining OIA \emph{r}, dental \emph{s}, dental \emph{tth}, \emph{bhūta} (‘having been’), and \emph{-o}~$<$~\emph{-as} aligns Girnār with Pāli only because the eastern Aśokan chancery innovated to \emph{l}, \emph{ṭh}, \emph{huta}, and \emph{-e}. A genuine genetic link between Pāli and the western dialect of Girnār requires \emph{shared innovations}—distinctive changes peculiar to Girnār that Pāli also inherits.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Distinctively Girnār Westernisms versus Embedded Easternisms (Māgadhisms) in the Pāli Canon (Four Nikāyas and \emph{Vinaya}, VRI).}
+  \label{tab:innovations}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.15in} >{\raggedright\arraybackslash}p{1.45in} >{\raggedright\arraybackslash}p{1.15in} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \multicolumn{4}{@{}l}{\textbf{Panel A. Distinctively Girnār / western features rejected by canonical Pāli}} \\
+    \midrule
+    Feature & Girnār & Other rocks & Pāli canon (4 Nikāyas + \emph{Vinaya}) \\
+    \midrule
+    \emph{-tv- / -tm-} $>$ \emph{-tp-} & \emph{ātpa} (‘self’), \emph{chatpāro} (‘four’), \emph{-itpā} (14 clear) & \emph{ata-, catāli, -tu/-tva} & \emph{attā} (753), \emph{cattāro} (1,219), \emph{-tvā}; \textbf{0} \emph{-tp-} \\
+    \emph{-dṛśa} $>$ \emph{-risa} (‘such’) & \emph{tārise, yārise, etārisaṃ} (9/9) & \emph{tādise, tadiśe} (7/7) & \emph{yādis-/tādis-/etādis-} (550 in 4N+V; 879 all VRI); \textbf{0} \emph{-ris-}\textsuperscript{a} \\
+    \emph{vṛkṣa} (‘tree’) & \emph{vrachhā} (II~D) & \emph{lukhāni} (D, J, E) & \emph{rukkh-} (473); \textbf{0} \emph{vrach-} \\
+    \emph{kṣ} $>$ \emph{ch} (select) & \emph{chudaka} (‘small’), \emph{chāti} (‘forbearance’) & \emph{khudaka, khaṃti} & \emph{khuddak-} (50), \emph{khanti} (2); \textbf{0} \emph{chuddak-} \\
+    \emph{st/sth} $>$ \emph{sṭ} & \emph{usṭāna} (‘exertion’, VI~J) & \emph{uṭhāna} (K, J, E) & \emph{uṭṭhānaṃ} (4); \textbf{0} \emph{usṭ-} \\
+    Unassimilated \emph{Cr / Cy} & \emph{putra} (‘son’), \emph{mitra} (‘friend’), \emph{dhruva}, \emph{samya} (‘rightly’) & \emph{puta, mita, dhuva, samma} & \emph{putta} (174), \emph{mitta} (76), \emph{dhuva} (59), \emph{sammā} (1,036) \\
+    \emph{prati-} dental & \emph{pratipatī} (‘conduct’, IX~G) & \emph{paṭipati} (S, J, E) & \emph{paṭipatti} (6) \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textbf{Panel B. High-frequency embedded easternisms (Māgadhisms) preserved inside Pāli}} \\
+    \midrule
+    Feature & Eastern Aśokan & Girnār & Pāli canon (4 Nikāyas + \emph{Vinaya}, VRI) \\
+    \midrule
+    Voc.\ pl.\ \emph{-e} vs.\ \emph{-o} & \emph{-e} nom./voc.\ pl.\ pattern & \emph{-o} & \emph{bhikkhave} (‘monks!’, \textbf{25,066}) vs.\ \emph{bhikkhavo} (143) \\
+    Eastern \emph{se-} ($<$ \emph{tad-}) & \emph{se} (‘that/so’, K, D, J, E) & \emph{so / taṃ} & \emph{seyyathāpi} (‘just as’, \textbf{2,034}), \emph{seyyathā} (33) \\
+    Adverbial \emph{-e} ($<$ \emph{-as}) & \emph{pule} (‘formerly’, E I~F) & \emph{purā} (G I~F) & \emph{pure} (‘formerly’, \textbf{115}), \emph{sve/suve} (‘tomorrow’, 27) \\
+    Eastern \emph{l} for \emph{r} & \emph{l}-dialect & \emph{r}-dialect & \emph{palibodh-} (‘impediment’, \textbf{36}) vs.\ \emph{paribodh-} (\textbf{0}) \\
+    Nom.\ sg.\ \emph{-e} fossils & \emph{-e} (K, D, J, E) & \emph{-o} & DN~2 doctrinal quotes (\emph{sukhe dukkhe jīvasattame}, ‘pleasure, pain, soul as seventh’) \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{3pt}
+  \begin{minipage}{\textwidth}\footnotesize
+  \emph{Notes:} Counts verified directly on the 27 VRI XML files comprising DN, MN, SN, AN, and \emph{Vinaya} (\texttt{reanalyze.py}), with \emph{-dṛśa} full-canon counts from \texttt{doublets-forms.tsv}. \textsuperscript{a}Extending the search to \emph{īdis-/edis-/kīdis-} (‘of what kind’) across the entire VRI canon yields 1,102 \emph{-d-} tokens and just 2 \emph{-r-} tokens (\emph{kīriso}, \emph{Therīgāthā} 387–388, one repeated refrain).
+  \end{minipage}
+\end{table}
+
+Table~\ref{tab:innovations} demonstrates the decisive philological asymmetry. On every single diagnostic innovation peculiar to Girnār, \textbf{canonical Pāli takes the opposite side}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=4pt]
+  \item \emph{Labialisation of \emph{-tv-/-tm-} to \emph{-tp-}:} Girnār’s hallmark western development—14 clear tokens including \emph{ātpa} (‘self’), \emph{chatpāro} (‘four’), and absolutives \emph{ārabhitpā} (‘having slaughtered’), \emph{dasayitpā} (‘having shown’), and \emph{parichajitpā} (‘having renounced’)—is wholly absent from Pāli (\emph{attā}, \emph{cattāro}, \emph{-tvā}).
+  \item \emph{Rhotacism in \emph{-dṛśa} $>$ \emph{-risa} (‘such, of such a kind’):} Across all nine undamaged occurrences in Edicts~IV, VIII, IX, and XI, Girnār invariably writes \emph{yārise, tārise, etārisaṃ} with \emph{-r-}, whereas all five other readable Aśokan sites write dental \emph{-d-} (\emph{tādise, tadiśe}, 7/7; cf.\ Levman 2010: 74). Across all four electronic Pāli editions, \emph{yādis-, tādis-, etādis-} appear 879 times in VRI (550 in the four Nikāyas and \emph{Vinaya}) with \textbf{zero} occurrences of \emph{-r-}; expanding to \emph{kīdis-} adds only a single refrained \emph{kīriso} in \emph{Therīgāthā} 387–388 out of 1,104 tokens.
+  \item \emph{Lexical and cluster outcomes:} In Edict~II~D, Girnār preserves \emph{vrachhā} ($<$~\emph{vṛkṣāḥ}, ‘trees’), whereas Pāli uses \emph{rukkha} (473 tokens, zero \emph{vrach-}), aligning with eastern \emph{lukhāni} once \emph{r/l} is neutralised. Likewise, where Girnār retains \emph{Cr} (\emph{putra, mitra, dhruva, pravāsa}) and \emph{Cy} (\emph{samya}), shifts \emph{kṣ} to \emph{ch} in \emph{chudaka/chāti}, writes \emph{usṭāna}, and keeps dental \emph{pratipatī}, Pāli consistently assimilates (\emph{putta, mitta, dhuva, pavāsa, sammā}) and agrees with the non-Girnār rocks (\emph{khuddaka, khanti, uṭṭhāna, paṭipatti}).
+\end{enumerate}
+
+At the same time, canonical Pāli preserves deep, high-frequency \emph{eastern} grammatical fossils (Table~\ref{tab:innovations}, Panel~B): the vocative plural \emph{bhikkhave} (‘monks!’) outnumbers western \emph{bhikkhavo} 25,066 to 143 (175:1); the eastern pronominal connective \emph{seyyathā(pi)} (‘just as’) appears 2,067 times; adverbial \emph{-e} fossils (\emph{pure} ‘formerly’, \emph{sve/suve} ‘tomorrow’) and lexical \emph{l}-forms (\emph{palibodha} ‘impediment’, 36 vs.\ 0 \emph{paribodha}) sit embedded inside ordinary discourse prose, alongside the well-known nominative singular \emph{-e} relics in \emph{Dīgha Nikāya} 2 (Norman 1976). Pāli does not descend from the local dialect of Girnār; it shares conservative non-Māgadhī retentions with Girnār while rejecting Girnār’s innovations and retaining an eastern substrate.
+
+% ==================== SECTION 4 ====================
+\section{Features versus Places: Why Grammar Differs from Vocabulary}
+
+If Girnār’s lexical edge disappears under a few phonological rules, does \emph{site identity} carry any residual predictive power beyond those rules? To test this without overfitting, we conducted an out-of-sample cross-validation experiment (\texttt{choice-models.tsv}) on all Aśokan positions outside Edict~IV where at least two sites offer distinct normalised spellings.\footnote{We evaluated two disjoint panels: 370 content-word disagreements (140 families) and 312 grammatical/particle disagreements (39 families). For every edict $e$, we withheld the entire edict \emph{and} every lexical family appearing anywhere in $e$, fitted a regularised conditional multinomial model (unit normal prior, equal family log-likelihood) on the remaining edicts, and evaluated out-of-sample proper Brier loss (sum of squared probability errors across all distinct inscribed alternatives plus a ‘none’ class; lower is better) averaged equally across families.}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Out-of-Sample Edict-and-Family Hold-Out Prediction: Anonymous Spelling Features versus Site Identity.}
+  \label{tab:brier}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r r r @{\hspace{1.6em}} r r r@{}}
+    \toprule
+    & \multicolumn{3}{c}{\textbf{Content stems} (370 slots, 140 fam.)} & \multicolumn{3}{c}{\textbf{Grammatical items} (312 slots, 39 fam.)} \\
+    \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+    Model information & Brier $\downarrow$ & Log loss $\downarrow$ & Top-1 & Brier $\downarrow$ & Log loss $\downarrow$ & Top-1 \\
+    \midrule
+    Copy-count baseline          & 0.6255 & 1.0950 & 47.3\% & 0.7729 & 1.3082 & 15.7\% \\
+    Site identity only           & 0.5913 & 1.0386 & 49.0\% & \textbf{0.6986} & 1.1625 & \textbf{30.1\%} \\
+    Six liquid features only     & 0.5254 & 0.9211 & 60.1\% & — & — & — \\
+    Anonymous spelling features  & 0.5180 & \textbf{0.9048} & 57.6\% & 0.7453 & 1.2596 & 21.4\% \\
+    Spelling + site identity     & \textbf{0.5169} & 0.9049 & \textbf{60.5\%} & 0.6988 & \textbf{1.1623} & 29.3\% \\
+    \midrule
+    Site gain over spelling & \multicolumn{3}{c}{$\Delta = -0.0011$ (95\% CI: $-0.018, +0.015$)} & \multicolumn{3}{c}{$\Delta = -0.0466$ (95\% CI: $-0.083, -0.010$)} \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{3pt}
+  \begin{minipage}{\textwidth}\footnotesize
+  \emph{Notes:} Lower Brier and log loss indicate better calibrated out-of-sample probabilities (\texttt{choice-models.tsv}; 9,999-draw family resampling intervals in \texttt{choice-resample.tsv}: content $-0.0176$ to $+0.0152$; grammar $-0.0825$ to $-0.0096$). For content stems, six liquid indicators alone beat knowing which rock every spelling came from (0.5254 vs.\ 0.5913), and adding site names to full spelling features yields virtually zero improvement (log loss worsens slightly). For grammatical items, the pattern inverts: site names decisively beat anonymous spelling features, with Girnār identity alone accounting for 0.0420 of the 0.0466 Brier improvement.
+  \end{minipage}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_brier_donors.pdf}
+  \caption{The divergence between content vocabulary and grammar. \emph{Panel~A:} Out-of-sample Brier loss under whole-edict and whole-family hold-out. On content stems, anonymous spelling rules outperform site identity and adding site labels adds essentially nothing ($\Delta=-0.001$). On grammatical items, site identity outperforms spelling rules ($\Delta=-0.047$). \emph{Panel~B:} Leave-one-site-out area scores from 303 non-royal donor inflections across twelve Indian sites: the model places all three central sites and four of seven western sites, but misclassifies both southern sites (Amarāvatī and Kanaganahalli) as western.}
+  \label{fig:brier}
+\end{figure}
+
+The contrast between the two panels is the sharpest quantitative finding of this study (Table~\ref{tab:brier}; Figure~\ref{fig:brier}A):
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=4pt]
+  \item \emph{On content stems, rules beat places.} Knowing only six anonymous liquid indicators (simple vs.\ postconsonantal vs.\ preconsonantal \emph{r} and \emph{l}) beats knowing the exact geographical identity of every rock (Brier 0.5254 vs.\ 0.5913). Full anonymous spelling features reach 0.5180; adding all seven site labels on top of spelling improves Brier loss by a negligible 0.0011 (95\% CI crossing zero: $-0.0176$ to $+0.0152$) and slightly \emph{worsens} log loss (0.9048 to 0.9049). Across the 93 content disagreements in 40 families containing no \emph{r}, \emph{l}, or sibilant at all, neither spelling features (0.6451) nor site identity (0.6627) beats the simple copy-count baseline (0.6227).
+  \item \emph{On grammatical items and inflections, places beat rules.} Across 312 grammatical disagreements (39 families), the order cleanly inverts: site identity alone (0.6986) decisively beats anonymous spelling features (0.7453), improving Brier loss by 0.0466 (95\% CI: $-0.0825$ to $-0.0096$). Adding Girnār identity alone recovers 0.0420 of that gain. This grammatical advantage survives adversarial re-scoring of all 45 multi-option grammatical slots ($\Delta\text{Brier}\ge 0.0145$), survives excluding particles \emph{ca} (‘and’), \emph{tu} (‘but’), and \emph{vā} (‘or’; 0.0416), and survives excluding \emph{tatra/aññatra} (‘there / elsewhere’). Auditing the highest-leverage grammatical slots confirms that this signal rests on genuine Middle Indo-Aryan pronominal and verbal isoglosses—Girnār \emph{so} (‘he/that’), \emph{yo} (‘who’), \emph{idaṃ} (‘this’), \emph{ahaṃ} (‘I’), \emph{mayā} (‘by me’), optative \emph{asa} (Pāli \emph{assa}, ‘may be’), and emphatic \emph{eva} (‘indeed’) against eastern \emph{se, e, iyaṃ, hakaṃ, mamayā, siyā/śiyā, yeva}—even while Pāli sides against unassimilated Girnār \emph{asti/nāsti} with eastern \emph{athi/nathi} (\emph{atthi/natthi}, ‘is / is not’).
+\end{enumerate}
+
+Four concrete morphological alignments anchor this grammatical signal:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=4pt]
+  \item \emph{Final \emph{-o} versus \emph{-e}:} Restoring word endings on the matched complete-word subset widens Girnār’s VRI lead over every eastern and northern rock—over Kālsī from $+26.9$ to $+34.8$ points ($n=142$), over Mānsehrā from $+16.6$ to $+29.2$ ($n=141$), over Eṟṟaguḍi from $+12.3$ to $+22.2$ ($n=122$), and over Jaugaḍa from $+2.9$ to $+20.1$ ($n=51$). Roughly half to three-quarters of that jump reflects one systematic vowel correspondence (\emph{-o} vs.\ \emph{-e}, spanning both masculine nominatives such as \emph{jano/jane} ‘person’ and adverbs such as \emph{mukhato/mukhate} ‘by word of mouth’).
+  \item \emph{Pronominal compounds:} In Edict~XII~H, Girnār reads \emph{yo hi koci} (‘whoever indeed’) where Shāhbāzgaṛhī reads \emph{yo hi kaci}. Across all four electronic Pāli editions, the exact three-word frame \emph{yo hi koci} occurs 75, 80, 69, and 75 times (e.g.\ AN~4.158), against \emph{zero} occurrences of \emph{yo hi kaci/kacci/kāci}.
+  \item \emph{Pronominal locatives:} Girnār’s \emph{tamhi tamhi} (XII~D, ‘on each occasion’) matches canonical Pāli \emph{tamhi tamhi} (24 times in VRI, alongside \emph{tasmiṃ tasmiṃ}), whereas Shāhbāzgaṛhī and Mānsehrā read \emph{tasi tasi}.
+  \item \emph{Purpose datives in \emph{-āya}:} For the core benefit triad \emph{artha, hita, sukha} (‘for welfare, benefit, and happiness’), Girnār invariably writes final \emph{-āya} (6/6 unmarked tokens) while all six other Aśokan rocks invariably write \emph{-āye} (31/31). Yet stepping outside the royal edicts immediately qualifies this as a Gujarat exclusive: non-royal Buddhist donations at Bhārhut (\emph{mātāpituna aṭhāyā}, ‘for the welfare of mother and father’, A108) and Kanaganahalli (\emph{mātāpituna hitasughāya}, ‘for the benefit and happiness of mother and father’, KnI~97)—and twelve objects across eight central, western, and southern sites—attest the same \emph{-āya} purpose dative across peninsular India.
+\end{itemize}
+
+\subsection{Can Non-Royal Donor Inflections Locate an Unseen Site?}
+
+Because grammar is where the genuine site-level signal resides, we tested whether non-royal grammatical endings can reliably locate inscriptions whose findspots are withheld (cf.\ Ollett 2017, 2024 on regional variation in Middle Indic morphology). From 1,460 catalogue records across Bhārhut, Sāñcī, Pauni, Bhaṭṭiprōlu, and the Sātavāhana archive, manual grammatical review isolated 303 unambiguous singular personal inflections across 216 donor groups at twelve sites (seven morphological contrasts: masculine \emph{-u}, \emph{-i}, \emph{-in} genitives in \emph{-no} vs.\ \emph{-sa}; feminine \emph{-ā}/\emph{-ī} obliques; and male/female kinship stems; \texttt{inflect-predictions.tsv}).
+
+Holding out one entire site at a time (Figure~\ref{fig:brier}B), a regularised hierarchical area model assigns 7 of 12 sites to their correct macro-region (3/3 central, 4/7 western, \textbf{0/2 southern}; balanced top-1 accuracy 52.4\%, area log-gain 0.1070 nats; 255 of 7,920 exact site-label permutations perform at least as well, $p=0.032$). Three structural limits prevent converting this into a homeland locator for Pāli:
+\begin{enumerate}[leftmargin=1.8em,itemsep=1pt,topsep=4pt]
+  \item \emph{Intermediate regions vanish by construction.} Both southern sites (Amarāvatī and Kanaganahalli) are misclassified as western because southern nasal-genitive rates lie between central and western extremes; on a single binary feature, an intermediate region can never win.
+  \item \emph{Single-title fragility.} Removing a single title—\emph{gahapati} (‘householder’), which rests on just one donor group per central site (Bhārhut A21, Pauni 30, Sāñcī 16–21) and alternates on adjoining pillars at Amarāvatī itself (EIAD 278 \emph{gahapatisa} vs.\ EIAD 280 \emph{gahapatiṇo})—slashes the model’s area log-gain by nearly two-thirds (from 0.1070 to 0.0384 nats, balanced accuracy 38.1\%).
+  \item \emph{The missing northern class.} No comparable early non-royal donative corpus survives from Kosala or the middle Ganges plain to serve as a training class.
+\end{enumerate}
+
+% ==================== SECTION 5 ====================
+\section{Pooling Artefacts, Modern Editions, and Target-List Locks}
+
+Two methodological debates closely tied to recent discussions in this journal—Levman’s northern pooling argument (2010, 2014, 2019) and the question of how much modern Pāli editions affect epigraphic comparisons—can be resolved directly on the same parallel corpus (Table~\ref{tab:pooling}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Northern Pooling Artefacts (90 Shared Positions, 49 Families Outside Edict~IV) and Unconstrained Direct Lookup Across Four Modern Pāli Editions.}
+  \label{tab:pooling}
+  \footnotesize
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r r r @{\hspace{1.4em}} l r r r r@{}}
+    \toprule
+    \multicolumn{4}{@{}l}{\textbf{Panel A. Union pooling (Levman test, stems)}} & \multicolumn{5}{@{}l}{\textbf{Panel B. Target-list lock \& direct lookup (VRI)}} \\
+    \cmidrule(lr){1-4} \cmidrule(lr){5-9}
+    Site / group & VRI & BJT & Thai & Rival & Slots & Both elig.\textsuperscript{a} & Direct $n$ & Direct adv. \\
+    \midrule
+    Girnār alone             & 62.7\% & 64.7\% & 62.7\% & Kālsī        & 207 & \textbf{5} & 201 & $+12.5$ pp \\
+    Kālsī alone              & 43.3\% & 41.1\% & 43.3\% & Shāhbāzgaṛhī & 249 & \textbf{2} & 236 & $+13.4$ pp \\
+    Shāhbāzgaṛhī alone       & 46.4\% & 44.2\% & 46.4\% & Mānsehrā     & 206 & \textbf{3} & 192 & $+9.0$ pp \\
+    Mānsehrā alone           & 41.6\% & 39.5\% & 41.6\% & Dhauli       & 76  & \textbf{2} & 70  & $+9.8$ pp \\
+    \emph{Any of K, S, M}    & 66.5\% & 64.3\% & 66.5\% & Jaugaḍa      & 84  & \textbf{5} & 82  & $+9.2$ pp \\
+    \emph{Any of G, K, S}    & \textbf{77.0\%} & \textbf{76.9\%} & \textbf{77.0\%} & Eṟṟaguḍi & 182 & \textbf{2} & 175 & $+7.8$ pp \\
+    \emph{Any of G, S, M}    & 72.9\% & 72.8\% & 72.9\% & \multicolumn{5}{l}{\emph{Free non-compound tokens only:}} \\
+    \emph{Any of G, K, M}    & 72.2\% & 72.1\% & 72.2\% & Kālsī (free) & —   & —          & 158 & $+11.7$ pp \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{3pt}
+  \begin{minipage}{\textwidth}\footnotesize
+  \emph{Notes:} Panel~A (\texttt{pooling.tsv}) holds the 90 positions (49 families) shared by G, K, S, and M strictly constant; MS matches VRI throughout. Panel~B (\texttt{admissible.tsv}, \texttt{stone-results.tsv}) shows how many aligned slots allowed \emph{both} inscriptions to win across different Pāli editions (\textsuperscript{a}column ‘Both elig.’), alongside an unconstrained direct lookup of unmodified rock forms in VRI without supplying a manual Pāli target list (family-weighted advantage in percentage points).
+  \end{minipage}
+\end{table}
+
+\subsection{Why Northern Pooling Outscores Girnār: Edict IV and Beyond}
+
+Levman’s original challenge (2010: 86; 2019: 70) rested on Aśoka’s Fourth Rock Edict, where he reported a cumulative 43\% similarity for the three northern and northwestern recensions (Kālsī 19\%, Shāhbāzgaṛhī 15\%, Mānsehrā 9\%; Levman 2014: 52) against 19\% for Girnār alone. Checking Edict~IV itself under our parallel collation clarifies immediately how union pooling generates that reversal. Across the 20 undamaged content-word positions (15 lexical families) shared by all four sites in Edict~IV, Girnār leads every single northern rock by more than twenty percentage points (exact family-weighted match rates: Girnār 86.7\%, Kālsī 63.3\%, Shāhbāzgaṛhī 60.0\%, Mānsehrā 58.9\%; mean normalised edit distance 0.032 vs.\ 0.108, 0.121, and 0.132). Yet because all four rocks tie on many words—and different northern rocks match Girnār on different subsets—dividing tie credit equally among winners and summing the three northern shares automatically assigns 64.2\% (66.2\% family-weighted) to the northern triple against Girnār’s 35.8\%, while letting the northern triple pick its best member on each word ties Girnār at 0.032.
+
+The exact same algebraic mechanism governs the remaining thirteen edicts (Table~\ref{tab:pooling}, Panel~A). Holding the 90 shared content positions (49 families) strictly constant, Girnār (62.7\% in VRI) beats each northern inscription individually by 16 to 21 percentage points (Shāhbāzgaṛhī 46.4\%, Kālsī 43.3\%, Mānsehrā 41.6\%). Crediting a match whenever \emph{any one} of the three northern sites agrees with Pāli raises the northern union to 66.5\%—edging past Girnār in VRI, Thai, and MS (and virtually tying in BJT at 64.3\% vs.\ 64.7\%, the single 4.1-point BJT swing coming from Sri Lankan \emph{bhatako} vs.\ Burmese and Thai \emph{bhaṭako}, ‘hired worker’, in the \emph{Bhikkhunīvibhaṅga}).\footnote{For \emph{dāsa-bhatakamhi} (‘toward slaves and hired workers’, Girnār IX, XI) vs.\ \emph{dāsa-bhaṭakasi} (Kālsī) and the canonical variants in \emph{Bhikkhunīvibhaṅga}, Saṅghādisesa~1, see Oldenberg (1879–83, vol.~IV [1882]: 224, \emph{bhaṭako}), BJT \emph{Pācittiyapāḷi} II, 34 (\emph{bhatako}), and Royal Thai III, 26 (\emph{bhaṭako}). Yet in \emph{Sutta Nipāta} 1.2, v.\ 25 (\emph{nāhaṃ bhatakosmi kassaci}, ‘I am nobody’s hired worker’), Burmese editions themselves print dental \emph{bhatako}, confirming that edition variation is passage-specific.} Giving Girnār the identical three-site union advantage immediately leaves K+S+M behind: Girnār paired with \emph{any} two northern sites reaches 72.2\% (G+K+M), 72.9\% (G+S+M), and \textbf{77.0\%} (G+K+S). Pooling three geographically distant scripts (Brāhmī Kālsī plus Kharoṣṭhī northwest) does not isolate a northern dialect; it simply illustrates that no single Aśokan rock supplies all of Pāli’s phonological outcomes.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig4_facsimiles.pdf}
+  \caption{Primary-source transmission plate for ‘deer’ (\emph{mṛga}). (a)~Girnār Rock Edict~I, l.\ 11 (\emph{dvo morā eko mago so pi}, ‘two peacocks and one deer; even that [deer]’); (b)~Jaugaḍa Rock Edict~I, l.\ 4 (\emph{duve majūlā eke mige se pi}); (c)~Bhārhut pillar relief caption B~47 (\emph{migajātakaṃ}, ‘the birth story of the deer’, attesting \emph{mig-} in early central Indian Buddhist epigraphy); (d–e)~the forest sentence of \emph{Majjhima Nikāya} 4 (\emph{mago/migo vā āgacchati}, ‘either a deer approaches’) printed as \emph{mago} in Trenckner’s London edition (1888) and \emph{migo} in the Bangkok edition (1893).}
+  \label{fig:facsimiles}
+\end{figure}
+
+\subsection{Modern Editions, the Target-List Bottleneck, and Direct Lookup}
+
+Across all four modern digital editions, the headline Girnār–Kālsī stem gap shifts by barely three percentage points (VRI/MS 19.8\%, BJT 21.2\%, Thai 18.2\%). Individual doublets certainly switch sides—most vividly Aśoka’s ‘deer’ in Rock Edict~I (Figure~\ref{fig:facsimiles}), where Girnār’s \emph{mago} and Jaugaḍa/Kālsī’s \emph{mige} are echoed two millennia later by Trenckner’s 1888 London printing (\emph{mago} in MN~4) versus the 1893 Bangkok printing (\emph{migo}), while Bhārhut caption B~47 (\emph{migajātakaṃ}, ‘birth story of the deer’) confirms that \emph{mig-} circulated early in central Indian Buddhist storytelling independently of modern manuscripts. Yet across the canon as a whole, edition variance is small—and for a structural reason that every quantitative philological study ought to audit.
+
+In our collated target table, 414 of 470 aligned slots (88\%) admitted only a single canonical Pāli form; across the 207 Girnār–Kālsī positions, 86 are identical on both rocks, 37 match neither target, 67 allow only Girnār, 12 allow only Kālsī, and \textbf{just 5 of 207 positions allow both spellings to compete across editions} (Table~\ref{tab:pooling}, Panel~B). Any dictionary-seeded comparison that pre-selects one canonical equivalent will artificially suppress editorial variance. Removing the manual Pāli target list altogether and looking up unmodified inscribed spellings directly in the running VRI canon (\texttt{direct.py}) confirms the direction of Girnār’s lead across all six sites, but narrows its magnitude substantially (Kālsī $+12.5$ pp, Shāhbāzgaṛhī $+13.4$, Mānsehrā $+9.0$, Dhauli $+9.8$, Jaugaḍa $+9.2$, Eṟṟaguḍi $+7.8$) while exposing an opposite hazard: unconstrained surface lookup admits syntactic homographs of different grammatical function—such as \emph{vivādo} (nominative, ‘a dispute’) and \emph{vivāde} (locative, ‘when there is a dispute’) standing side by side in MN~74, or northwestern locative \emph{tasi} (‘in that’) colliding with the rare adjective \emph{tāsī} (‘fearful’) in the \emph{Mahāniddesa}. Quantitative epigraphic matching therefore faces an inherent trade-off between target-selection lock and grammatical collision, underlining why raw match rates cannot sustain fine-grained geographical claims on their own.
+
+% ==================== SECTION 6 ====================
+\section{Historical Implications: What the Evidence Actually Permits}
+
+Taken together, the five empirical tests converge on a coherent historical assessment that sharpens the live debate without overclaiming what third-century epigraphy can establish.
+
+First, \textbf{three recurring inferences should be retired}:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=4pt]
+  \item \emph{‘Girnār wins the lexical count, therefore Pāli originated in western India.’} This fails both the negative controls (Bhārhut, Kanaganahalli, and Amarāvatī all ‘originate’ in Girnār under the identical rule) and the comparative-linguistic test (Girnār’s lexical edge collapses once shared retentions and Kālsī’s late-edict orthography are controlled, while Pāli rejects Girnār’s actual western innovations: \emph{-tp-}, \emph{tārisa}, \emph{vrachhā}, \emph{chudaka}, \emph{usṭāna}, \emph{Cr}).
+  \item \emph{‘Pooling northern edicts beats Girnār, therefore Pāli originated in the north or northwest.’} Pooling three disparate rocks outperforms Girnār purely through union inflation; both in Edict~IV and across the remaining thirteen edicts, Girnār paired with any two northern rocks beats the northern triple by 6 to 10 percentage points.
+  \item \emph{‘Kālsī disagrees with Pāli, therefore Kosala is ruled out.’} Kālsī fails 12 of 15 geographic proximity tests on its own contemporaries, preferring Eṟṟaguḍi 1,702~km away over Mānsehrā 609~km away. Furthermore, Eṟṟaguḍi proves that two Mauryan series on a single hill can flip \emph{r} and \emph{l} completely. Aśoka’s royal chancery inscriptions do not provide an unbiased census of local northern speech.
+\end{enumerate}
+
+Second, \textbf{what genuinely calls for explanation is the mismatch between Pāli’s layers.} Canonical Pāli combines three strata that pull in different directions: (a)~an overwhelmingly eastern narrative geography (Kosala and Magadha) paired with high-frequency eastern grammatical relics (\emph{bhikkhave}, \emph{seyyathāpi}, \emph{pure}, \emph{sve}, \emph{palibodha}); (b)~a conservative, pan-Indian consonant system (retaining the \emph{r/l} contrast, dental \emph{s}, and assimilated clusters) that matches Bhārhut and Deccan epigraphic Prakrit almost as readily as Girnār; and (c)~a uniform, western-looking system of grammatical endings and pronouns (\emph{-o}, \emph{-āya}, \emph{yo hi koci}, \emph{-mhi}) where site-level affinity with Girnār survives every spelling control.
+
+That mismatch points to a \textbf{monastic recitation language standardised across regions} rather than descent from any single local vernacular—broadly corroborating the composite synthesis of Norman (1980, 1989, 1997), von Hinüber (1982, 2001), and Oberlies (2001, 2019), while clarifying why both Girnār and central-western epigraphic Prakrit (Salomon 1998; Karpik 2023) look so familiar beside it. As Buddhist communities transmitted recited discourses out of the middle Ganges along central and western commercial networks (Vidiśā, Sāñcī, Ujjayinī, and the western Deccan), reciters could retain the structural frame and familiar liturgical formulas (\emph{bhikkhave}, \emph{seyyathāpi}) while regularising productive endings (\emph{-e} $>$ \emph{-o}, \emph{-āye} $>$ \emph{-āya}) towards a widely intelligible non-eastern norm. At the same time, our negative controls enforce a candid epistemic boundary: because we possess no pre-250~\textsc{bce} non-royal vernacular corpus from Kosala or Śrāvastī, the present data cannot definitively rule out Rhys Davids’, Gombrich’s (2018), and Karpik’s (2019) alternative—that a conservative, \emph{r}-retaining, \emph{-o}-declining prestige register already existed in Kosala alongside eastern Magadhan speech before Aśoka’s chancery standardised eastern Brāhmī.
+
+Third, this audit specifies \textbf{what new evidence would actually break the deadlock.} Another comparison of modern printed canons against Aśoka’s seven Major Rock Edicts will not locate Pāli’s birthplace; nor will isolated loanwords, personal names, or brief stūpa dedications that travel freely across regions. What could discriminate a western or central redactional \emph{koine} from an early conservative Kosalan base is a securely stratified, pre- or early-Mauryan non-royal text from Kosala or the middle Ganges plain—such as an inscribed seal, ostracon, or administrative docket—preserving \emph{multiple independent grammatical inflections} (masculine nominatives, purpose datives, demonstrative locatives, and pronominal syntax) outside imperial chancery formulas. Until such witnesses come to light, rigorous historical linguistics must distinguish what Aśoka’s rocks do show—how systematically an early Buddhist recitation language diverged from the Mauryan eastern chancery—from what they cannot show: the birthplace of Pāli on a map.
+
+% ==================== DATA AVAILABILITY ====================
+\FloatBarrier
+\section*{Data Availability and Reproducibility}
+
+All primary collations, edition alignments, non-royal epigraphic tables, out-of-sample model outputs, verification scripts, and the line-by-line epigraphic audit sheet are publicly archived at \url{https://github.com/novalis78/why-girnar-wins} (and bundled in \texttt{jocbs-replication.zip}); running \texttt{reanalyze.py} reproduces \texttt{summary\_metrics.json} and \texttt{epigraphic-audit.tsv} directly from the included tables. Computational tools and language models assisted in corpus collation, alignment verification, and statistical auditing; all primary epigraphic readings follow the cited critical editions and published plates, and full responsibility for the readings and arguments rests with the author.
+
+% ==================== REFERENCES ====================
+\section*{References}
+\begin{list}{}{%
+  \setlength{\leftmargin}{1.8em}%
+  \setlength{\itemindent}{-1.8em}%
+  \setlength{\itemsep}{2.5pt}%
+  \setlength{\parsep}{0pt}%
+  \small\setstretch{1.08}%
+}
+\item Bechert, Heinz, ed. 1980. \emph{Die Sprache der ältesten buddhistischen Überlieferung / The Language of the Earliest Buddhist Tradition}. Abhandlungen der Akademie der Wissenschaften in Göttingen, Philologisch-Historische Klasse, Dritte Folge, Nr.\ 117. Göttingen: Vandenhoeck \& Ruprecht.
+\item Bühler, Georg. 1896. \emph{Indische Palaeographie}. Strassburg: Karl J.\ Trübner.
+\item Deo, S.\ B., and J.\ P.\ Joshi. 1972. \emph{Pauni Excavation (1969–70)}. Nagpur: Nagpur University.
+\item Franke, R.\ Otto. 1902. \emph{Pāli und Sanskrit in ihrem historischen und geographischen Verhältnis auf Grund der Inschriften und Münzen}. Strassburg: Karl J.\ Trübner.
+\item Geiger, Wilhelm. 1916. \emph{Pāli Literatur und Sprache}. Strassburg: Karl J.\ Trübner.
+\item Gombrich, Richard F. 2018. \emph{Buddhism and Pali}. Oxford: Mud Pie Books.
+\item Hinüber, Oskar von. 1982. ‘Pāli as an Artificial Language.’ \emph{Indologica Taurinensia} 10: 133–140.
+\item Hinüber, Oskar von. 1983. ‘The Oldest Literary Language of Buddhism.’ \emph{Saeculum} 34: 1–9.
+\item Hinüber, Oskar von. 2001. \emph{Das ältere Mittelindisch im Überblick}. 2nd ed. Vienna: Verlag der Österreichischen Akademie der Wissenschaften.
+\item Hultzsch, Eugen, ed. 1925. \emph{Inscriptions of Asoka}. Corpus Inscriptionum Indicarum, Vol.\ I. New ed. Oxford: Clarendon Press.
+\item Karpik, Stefan. 2019. ‘The Buddha Taught in Pali: A Working Hypothesis.’ \emph{Journal of the Oxford Centre for Buddhist Studies} 16: 10–86.
+\item Karpik, Stefan. 2023. ‘Light on Epigraphic Pali: More on the Buddha Teaching in Pali.’ \emph{Journal of the Oxford Centre for Buddhist Studies} 23: 41–89.
+\item Levman, Bryan G. 2010. ‘Is Pāli Closest to the Western Aśokan Dialect of Girnār?’ \emph{Sri Lanka International Journal of Buddhist Studies} 1: 69–91.
+\item Levman, Bryan G. 2014. ‘Linguistic Ambiguities, the Transmissional Process, and the Earliest Recoverable Language of Buddhism.’ PhD diss., University of Toronto.
+\item Levman, Bryan G. 2019. ‘The Language the Buddha Spoke.’ \emph{Journal of the Oxford Centre for Buddhist Studies} 17: 63–105.
+\item Lüders, Heinrich. 1954. \emph{Beobachtungen über die Sprache des buddhistischen Urkanons}. Edited by Ernst Waldschmidt. Berlin: Akademie-Verlag.
+\item Lüders, Heinrich, Ernst Waldschmidt, and M.\ A.\ Mehendale, eds. 1963. \emph{Bharhut Inscriptions}. Corpus Inscriptionum Indicarum, Vol.\ II, Part 2. Ootacamund: Government Epigraphist for India.
+\item Malalasekera, G.\ P. 1937–38. \emph{Dictionary of Pāli Proper Names}. 2 vols. London: John Murray.
+\item Michelson, Truman. 1911. ‘The Interrelation of the Dialects of the Fourteen-Edicts of Asoka. 2. The Dialect of the Girnār Redaction.’ \emph{Journal of the American Oriental Society} 31: 223–250.
+\item Norman, K.\ R. 1976. ‘Pāli and the Language of the Heretics.’ \emph{Acta Orientalia} 37: 117–126.
+\item Norman, K.\ R. 1980. ‘The Dialects in Which the Buddha Preached.’ In \emph{Die Sprache der ältesten buddhistischen Überlieferung}, ed.\ Heinz Bechert, 61–77. Göttingen: Vandenhoeck \& Ruprecht.
+\item Norman, K.\ R. 1983. \emph{Pāli Literature}. Wiesbaden: Otto Harrassowitz.
+\item Norman, K.\ R. 1989. ‘Dialect Forms in Pāli.’ In \emph{Dialectes dans les littératures indo-aryennes}, ed.\ Colette Caillat, 369–392. Paris: Institut de Civilisation Indienne.
+\item Norman, K.\ R. 1997. \emph{A Philological Approach to Buddhism: The Bukkyō Dendō Kyōkai Lectures 1994}. London: School of Oriental and African Studies.
+\item Oberlies, Thomas. 2001. \emph{Pāli: A Grammar of the Language of the Theravāda Tipiṭaka}. Berlin: Walter de Gruyter.
+\item Oberlies, Thomas. 2019. \emph{Pāli Grammar: The Language of the Canonical Texts of Theravāda Buddhism}. Vol.\ 1. Bristol: Pali Text Society.
+\item Oldenberg, Hermann, ed. 1879–83. \emph{The Vinaya Piṭakaṃ}. 5 vols. London: Williams and Norgate.
+\item Ollett, Andrew. 2017. \emph{Language of the Snakes: Prakrit, Sanskrit, and the Language Order of Premodern India}. Oakland: University of California Press.
+\item Ollett, Andrew. 2024. ‘Final Syllable Reduction in Middle Indic and Iranic.’ \emph{Bhasha} 3(1): 53–106.
+\item Rhys Davids, T.\ W., and William Stede, eds. 1921–25. \emph{The Pali Text Society’s Pali–English Dictionary}. Chipstead: Pali Text Society.
+\item Salomon, Richard. 1998. \emph{Indian Epigraphy: A Guide to the Study of Inscriptions in Sanskrit, Prakrit, and the Other Indo-Aryan Languages}. New York: Oxford University Press.
+\item Sircar, D.\ C. 1979. \emph{Aśokan Studies}. Calcutta: Indian Museum.
+\item \emph{Tipiṭaka} [Chulalongkorn Edition]. 1893. Vol.\ XII (\emph{Majjhima Nikāya}). Bangkok.
+\item Trenckner, Vilhelm, ed. 1888. \emph{The Majjhima-Nikāya}. Vol.\ I. London: Pali Text Society.
+\item Zeitlhuber, Patrick. 2024. ‘Linguistically Mapping Aśoka: A Dialectometric Approach to the Major Rock and Major Pillar Edicts.’ In \emph{Proceedings of the 7th International Sanskrit Computational Linguistics Symposium}, 27–38.
+\end{list}
+
+\end{document}

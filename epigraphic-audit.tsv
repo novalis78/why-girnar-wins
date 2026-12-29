@@ -1,0 +1,44 @@
+audit_section	slot	family	site	girnar_reading	comparator_reading	pali_vri_targets	ruling
+13_epigraphic_anomalies	12A.15	vividha	g	vivādh	vivādh	vividh	carver error vivādh- for vividh-
+13_epigraphic_anomalies	12D.18	garh	s	garah	garan	garah	carver error garan- for garah-
+13_epigraphic_anomalies	12H.6	pūj	k	pūj	pun	pūj	carver error punāti for pūjayati
+13_epigraphic_anomalies	13G.24	śuśrūṣā	k	susuṃs	ṣuṣ	sussūs	haplography shushā (missing -su-) for shushushā
+13_epigraphic_anomalies	13G.6	samaṇa	k	samaṇ	ṣama	samaṇ	truncated stem ṣama (missing -na) for samaṇā
+13_epigraphic_anomalies	13H.25	bhū	g	hā	hā	ho	carver error hāti for hoti
+13_epigraphic_anomalies	13M.7	vijita	g	pijit	pijit	vijit	carver error pijit- for vijit-
+13_epigraphic_anomalies	13U.1	labh	k	ladh	gadh	laddh	carver error gadhā for ladhā
+13_epigraphic_anomalies	14E.17	deśa	k	des	diṣ	des	distinct lexeme diśā (direction) vs. deśa (country)
+13_epigraphic_anomalies	1E.6	sādhu	s	sādhu	sasu	sādhu	carver error sasu for sadhu
+13_epigraphic_anomalies	6E.5	kṛ	k	kar	kach	kar	distinct tense/stem future kachhāmi vs. present karomi
+13_epigraphic_anomalies	7E.10	śuddhi	m	sudh	śut	suddh	carver error śuti for śudhi
+13_epigraphic_anomalies	8E.21	darśana	g	daspan	daspan	dassan	carver error daspanaṃ (extraneous -p-) for dasanaṃ
+30_kalinga_shared_stems	1E.7	man	d_vs_j	mat	D=mat | J=mat	mat	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	1H.5	prāṇa	d_vs_j	prāṇ	D=pān | J=pān	pāṇ	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	1H.6	paścāt	d_vs_j	pachā	D=pachā | J=pachā	pacchā	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	2D.6	khan	d_vs_j	khān	D=khān | J=khān	khan	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	2D.8	vṛkṣa	d_vs_j	vrach	D=lukh | J=lukh	rukkh	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	3C.16	varṣa	d_vs_j	vās	D=vas | J=vas	vass	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	3C.27	anya	d_vs_j	añ	D=aṃn | J=aṃn	aññ	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	3D.13	brāhmaṇa	d_vs_j	bāmhaṇ	D=baṃbhan | J=baṃbhan	brāhmaṇ	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	3D.14	samaṇa	d_vs_j	samaṇ	D=saman | J=saman	samaṇ	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	6C.5	kṛ	d_vs_j	kat	D=kaṭ | J=kaṭ	kat	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	6D.21	artha	d_vs_j	ath	D=aṭh | J=aṭh	atth	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	6F.20	bhū	d_vs_j	bhav	D=ho | J=ho	bhav,ho	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	6F.22	artha	d_vs_j	ath	D=aṭh | J=aṭh	atth	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	6F.39	kāla	d_vs_j	kāl	D=kāl | J=kāl	kāl	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	6H.6	artha	d_vs_j	atha	D=aṭha | J=aṭha	attha	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	6I.7	hita	d_vs_j	hit	D=hit | J=hit	hit	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	6J.6	mūla	d_vs_j	mūl	D=mūl | J=mūl	mūl	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	6M.32	hita	d_vs_j	hit	D=hit | J=hit	hit	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	6N.1	duṣkara	d_vs_j	dukar	D=dukal | J=dukal	dukkar	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	7B.9	iṣ	d_vs_j	ich	D=ich | J=ich	icch	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	7C.8	rāga	d_vs_j	rāg	D=lāg | J=lāg	rāg	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	8B.12	bhū	d_vs_j	ah	D=huv | J=huv	ah	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	8E.13	darśana	d_vs_j	dasaṇ	D=dasan | J=dasan	dassan	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	8F.5	bhū	d_vs_j	bhav	D=ho | J=ho	bhav,ho	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	9B.19	anya	d_vs_j	añ	D=aṃn | J=aṃn	aññ	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	9G.5	samyak	d_vs_j	samya	D=saṃmyā | J=saṃmyā	sammā	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	9H.10	bhrātṛ	d_vs_j	bhāt	D=bhāt | J=bhāt	bhāt	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	9J.12	dāna	d_vs_j	dān	D=dān | J=dān	dān	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	10E.5	kṣudra	d_vs_j	chudak	D=khudak | J=khudak	khuddak	Dhauli == Jaugaḍa
+30_kalinga_shared_stems	14D.20	pratipad	d_vs_j	paṭipaj	D=paṭipaj | J=paṭipaj	paṭipajj	Dhauli == Jaugaḍa
